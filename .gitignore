@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[co]
+check
+independent
+*.o
+*.aux
+*.log
+*.out

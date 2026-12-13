@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{Four classes, no common terminal bound}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace FOUR PARITY CLASSES}
+\input{style.tex}
+\usepackage{graphicx}
+\newcommand{\av}{\mathcal A}
+\newcommand{\co}{\mathcal C}
+\newcommand{\full}{\mathrm{full}}
+\newcommand{\fa}{F^{(k)}}
+\newcommand{\lnp}[2]{\log\!\left(1+\frac{#1}{#2}\right)}
+\begin{document}
+\headline{Four classes, no common terminal bound}
+\minor{An explicit counterexample to the second question in \rs{141}{rStation paper 141, \S5}}
+A point can be safe for the last group to arrive and still be expensive for the other three. This happens even when all four groups use the same smooth ordering of the square. In the example below, the average of the four full costs exceeds one \emph{at every point}.
+
+\topic{The question and the answer}
+Let $D=\sq$. For a nonnegative density $f$ supported on $D$, let $R_p f(\theta)$ be its Euclidean line integral through $p$ at angle $\theta$. Write
+\[
+ K[f](p)=\frac{3}{\pi^2}\int_0^\pi (R_p f(\theta))^2\dd\theta,\qquad
+ K_{<}[f](p)=K[f\,\mathbf 1_{\{T<T(p)\}}](p).
+\]
+The clock $T$ is common to the four densities $\rho_0,\ldots,\rho_3$. For $i\ne j$ put $f_{ij}=(\rho_i+\rho_j)/2$. In the four-class model of \rs{141}{paper 141, \S4}, define
+\[
+ \co_i(p)=\frac13\sum_{j\ne i} K_{<}[f_{ij}](p),\qquad
+ \av(p)=\frac16\sum_{0\le i<j\le 3}K[f_{ij}](p).
+\]
+The second expression is the mean of the four full class kernels, since each pair occurs twice. Only points with $\rho_i(p)>0$ have to pass the causal test for class $i$.
+\rib{\textbf{Theorem.} There are bounded, nonnegative profiles with
+$\co_i(p)<0.9997$ at every active point of each class and $\av(p)>1.0004$ for \emph{all} $p\in D$.
+All six pair densities satisfy the primitive line caps strictly. The common clock has no atoms on any line.}
+
+\topic{Three vertical strips suffice}
+Use $T(x,y)=x+10^{-6}y^2$. The table gives exact decimals. Set $\rho_0=v$ and $\rho_1=\rho_2=\rho_3=h$. The six pair densities consist of three copies each of $g=(v+h)/2$ and $h$.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Horizontal coordinate $x$ & $[0,0.41)$ & $[0.41,0.81)$ & $[0.81,1]$\\
+\midrule
+$\rho_0=v$ & $3.858$ & $0.800$ & $0$\\
+$\rho_1=\rho_2=\rho_3=h$ & $0.140$ & $1.440$ & $1.811$\\
+$g$ & $1.999$ & $1.120$ & $0.9055$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For every primitive integer direction $d$, the interval of parameters $t$ with $p+td\in D$ has length at most one. Since $g,h\le1.999$, each paired load is at most $1.999$.
+
+\minor{Scope. The hypotheses constrain pair densities. The individual profile $v$ exceeds two. The mean density has mass $1.2085625$. This example answers a question about a proposed proof step. It supplies no improved grid construction.}
+
+\newpage
+\pagehead{1\quad Reduce a pencil to a single integral}
+First take the clock $T_0(x,y)=x$. For any bounded nonnegative $f$ depending only on the horizontal coordinate, put
+\[
+ L_f(x)=\int_0^x f(t)\frac{\int_t^x f(s)\dd s}{x-t}\dd t,\qquad
+ R_f(x)=\int_x^1 f(t)\frac{\int_x^t f(s)\dd s}{t-x}\dd t.
+\]
+The subscript distinguishes the right-hand quantity $R_f$ from the line integral $R_p f$. Then
+\begin{equation}
+ K_{<,T_0}[f](x,y)=\frac6{\pi^2}L_f(x),\qquad
+ K[f](x,y)\ge\frac6{\pi^2}\bigl(L_f(x)+R_f(x)\bigr).
+ \tag{1}
+\end{equation}
+
+\topic{Why the vertical coordinate drops out}
+Parametrize each leftward ray by horizontal distance $u$ from $(x,y)$. For absolute slope $z$, the available distance is $\min(x,\ell/z)$, where $\ell$ is either $y$ or $1-y$ according to the sign. In the squared line integral, the arc length factor $1+z^2$ cancels the angular Jacobian $1/(1+z^2)$. Write $A(r)=\int_{x-r}^{x} f(s)\dd s$. When $x,\ell>0$, one choice of sign contributes
+\[
+ \begin{aligned}
+ \int_0^\infty A(\min(x,\ell/z))^2\dd z
+ &=\ell\left(\frac{A(x)^2}{x}+\int_0^x\frac{A(r)^2}{r^2}\dd r\right)\\
+ &=2\ell\int_0^x\frac{A(r)f(x-r)}{r}\dd r
+ =2\ell L_f(x).
+ \end{aligned}
+\]
+The last step uses integration by parts and $A(r)=O(r)$. A zero horizontal or vertical distance gives zero directly. The two values of $\ell$ add to one. Reflect horizontally for the rightward ray. Squaring the sum of the two nonnegative ray loads proves the full-kernel inequality in (1).
+
+\topic{A clock with no linewise ties of positive measure}
+On any nontrivial line segment, the final clock $T=x+\varepsilon y^2$, $\varepsilon=10^{-6}$, is a nonconstant polynomial of degree at most two. Every level therefore has zero length. For two distinct points, the change from $T_0$ can alter their order only if
+\[
+ |\Delta x|\le 2\varepsilon|\Delta y|.
+\]
+These directions occupy at most $2\arctan(2\varepsilon)\le4\varepsilon$ radians in $[0,\pi)$. Each paired density is at most two and every chord has length at most $\sqrt 2$. Thus each causal kernel increases by at most $96\varepsilon/\pi^2$. Full kernels are independent of the ordering.
+
+\topic{The remaining scalar inequalities}
+Class 0 sees only $g$ and disappears after the second strip. Each other class sees $g$ once and $h$ twice. Before perturbing the clock, it suffices to bound
+\[
+ \frac6{\pi^2} L_g(x) \quad(x\le0.81),\qquad
+ \frac6{\pi^2}\frac{2L_h(x)+L_g(x)}{3} \quad(0\le x\le1).
+\]
+For the full average the required lower bound concerns $L_h+R_h+L_g+R_g$.
+
+\newpage
+\pagehead{2\quad Check each class when it is active}
+Write $a=0.41$, $b=0.40$ and $c=0.19$ for the three widths. For $k\in\{0,1,2\}$ define $F_i=(\sqrt{k}\,h_i,g_i)$ using the values in strip $i$, numbered from the left. Use the notation
+\[
+ n_i=F_i\cdot F_i,\quad u_{ij}=F_i\cdot(F_j-F_i),\qquad
+ J_k(x)=kL_h(x)+L_g(x).
+\]
+For $z>0$ let $\ell_z(r)=\lnp{z}{r}$ and $\phi_z(r)=r\ell_z(r)$, extending $\phi_z$ continuously by $\phi_z(0)=0$. The first function is positive, decreasing and convex. The second is positive for $r>0$, increasing and concave, since
+\[
+ \phi'_z(r)=\ell_z(r)-\frac{z}{r+z}>0,\qquad
+ \phi''_z(r)=-\frac{z^2}{r(r+z)^2}<0.
+\]
+\topic{Integrating a constant strip}
+For fixed $x$, let $d_i$ be the length of strip $i$ lying to its left. At a point $t$ in that part of strip $i$, the integrand of $J_k$ is
+\[
+ n_i+\frac{\sum_{j>i}d_j u_{ij}}{x-t}.
+\]
+Indeed, replacing all values of $F$ on $[t,x]$ by $F_i$ gives the first term. The part in each later strip gives the corresponding correction. Integrating over the strip yields the logarithms below, with the zero correction interpreted directly.
+
+\topic{First and second strips}
+On the first strip $J_k=x n_1$. On the second, with $r=x-a$,
+\[
+ J_k=a n_1+r n_2+u_{12}\phi_a(r).
+\]
+For $k=0,2$ the value of $u_{12}$ is negative, so the maximum on these two strips occurs at $a$ or $a+b$. This covers the support of class 0.
+
+\topic{Last strip}
+For $k=2$ and $r=x-a-b$, the remaining expression is
+\[
+ J_2=a n_1+b n_2+r n_3+u_{23}\phi_b(r)
+             +(b u_{12}+r u_{13})\ell_a(b+r).
+\]
+Here $u_{23}>0$ and $u_{12},u_{13}<0$. Its derivative on $r>0$ is at least $n_3+u_{13}\ell_a(b)>0$. Hence the only additional maximum to test is at $x=1$.
+\rib{The endpoint evaluations give $J_0\le1.644211875$ on the first two strips and $J_2/3\le1.643069607$ on all three. Multiplying by $6/\pi^2$ and allowing for the clock perturbation gives $\co_i\le0.999570687$ at every active point.}
+
+\includegraphics[width=\linewidth]{strips-plot.pdf}
+
+\minor{Both plots use the horizontal coordinate $x$. Shading marks the middle strip. The next page proves the lower bound in the right plot exceeds one everywhere.}
+
+\newpage
+\pagehead{3\quad Prove the average fails everywhere}
+Set $k=1$ in the preceding notation and write
+\[
+ S(x)=L_h(x)+R_h(x)+L_g(x)+R_g(x),\qquad
+ B=a n_1+b n_2+c n_3.
+\]
+By (1), $\av(x,y)\ge3S(x)/\pi^2$. For reference, direct substitution gives
+\[
+ \begin{array}{lll}
+ u_{12}=-1.575121,&u_{13}=-1.9519665,& u_{21}=-0.88752,\\
+ u_{23}= 0.294,&u_{31}=-2.03601675,&u_{32}=-0.47765125 .
+ \end{array}
+\]
+Integrate both ways using the formula on page 3. The three strips require different bounds.
+
+\topic{First strip}
+Put $r=a-x$. Then
+\[
+ S=B+u_{21}\phi_b(r)+(b u_{32}+r u_{31})\ell_c(b+r).
+\]
+The final term is $\phi_c(b+r)$ times $(b u_{32}+r u_{31})/(b+r)$. The latter factor is negative and decreasing since $u_{31}<u_{32}<0$. Thus $S$ decreases in $r$, attaining its minimum at $x=0$. There $S\ge3.292607013$.
+
+\topic{Middle strip}
+Put $r=x-a$. The function
+\[
+ S=B+u_{12}\phi_a(r)+u_{32}\phi_c(b-r)
+\]
+is convex, as both coefficients are negative. Its tangent at $r=0.35$ is a global lower bound. The lesser of that line's values at $0$ and $b$ gives $S\ge3.291579681$.
+
+\topic{Last strip}
+Put $r=x-a-b$. Then
+\[
+ S=B+u_{23}\phi_b(r)+(b u_{12}+r u_{13})\ell_a(b+r).
+\]
+The positive concave term is bounded below by its chord from $0$ to $c$. The last term equals $u_{13}\phi_a(b+r)+b(u_{12}-u_{13})\ell_a(b+r)$. This is convex because $u_{13}<u_{12}<0$. Use its tangent at $c$. The sum of these affine lower bounds and $B$, evaluated at $0$ and $c$, gives $S\ge3.291705789$.
+\rib{Everywhere on the closed square, $\av\ge 1.000520247>1.0004$. No point satisfies the proposed common-site inequality.}
+\topic{Exact arithmetic and scope}
+{\small Run \texttt{python3 -I -S stripes.py} with Python 3.9 or newer. It checks these endpoint inequalities using rational arithmetic, 32 terms of the positive series for $2\operatorname{atanh}((x-1)/(x+1))=\log x$ and a geometric tail bound. It encloses $\pi$ by Machin's formula and alternating series. No search or sampling enters the proof.
+
+The question is due to \rs{141}{u/radon\_spectrist, paper 141, \S\S4--5} (12 December 2026). The conditional inequality in that paper still holds. A bound on the kernel of the mean density is a separate, weaker question since averaging the densities before squaring can reduce the cost.}
+\end{document}

@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{A uniform ceiling for causal no-three-in-line constructions}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace SINGLE DENSITY}
+\input{style.tex}
+\input{results.tex}
+\usepackage{graphicx}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\chart}{\mathcal P}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\clocked}{K_{<}}
+\newcommand{\mathbold}[1]{\mathbf{#1}}
+\begin{document}
+\headline{A uniform ceiling for causal\\no-three-in-line constructions}
+\minor{A computer-assisted answer to the first question in \rs{141}{rStation paper 141, \S5}}
+Some recent constructions of lattice sets with no collinear triple start with a density on a square. They choose an order in which to process the sites, then control a blocking cost involving the mass placed earlier. Can a sufficiently ingenious order take this method to density $1.8$? For the single-density criterion below, every order faces an obstruction.
+
+\topic{Statement}
+Let $D=\sq$ and let $\rho\ge0$ be an integrable density on $D$, extended by zero outside. Write $\mu=\rho\,\dd p$ and $M=\mu(D)$. For $e_\theta=(\cos\theta,\sin\theta)$ put
+\[
+ R_p f(\theta)=\int_{\mathbb R}f(p+r e_\theta)\dd r,\qquad
+ K_{<}(p)=\frac{3}{\pi^2}\int_0^\pi
+ \left(R_p(\rho\,\mathbf1_{\{T<T(p)\}})(\theta)\right)^2\dd\theta .
+\]
+Assume the following three conditions.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Each of $x,y,x-y+1,x+y$ has pushforward density under $\mu$ at most two almost everywhere. Thus each of the two diagonal loads uses coordinate length.
+\item $T$ is a measurable real clock whose distribution under $\mu$ has no atoms.
+\item $K_{<}(p)\le 1$ for $\mu$-almost every $p$. This test only charges earlier points.
+\end{enumerate}
+\rib{\textbf{Theorem.} Under these assumptions, $M\le\boundA$. In particular $M<1.8$. The estimate is uniform over the choice of clock. It also holds if one assumes just the four caps and the two integral bounds on pages 2 and 3.}
+The proof combines the cubic projection inequality of \rs{134}{paper 134} and the terminal-point idea of \rs{141}{paper 141}. The latter obtained $M\le1.849982133125$. Our certificate covers the continuum of possible terminal locations using $\boxes$ closed rectangles. Its two integer verifiers use different spatial estimates and integral calculations.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Evidence used & Scope & Ceiling\\
+\midrule
+\rs{134}{Cubic energy} & Any terminal location & $<1.869$\\
+\rs{136}{Energy and prescribed pencil} & Corner or edge midpoint & $<1.78$\\
+\rs{141}{Energy and terminal existence} & Any terminal location & $\le 1.849982133125$\\
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/overlap.md}{Early and late overlap} & Bounded, two axial caps & $<1.84$\\
+This certificate & Any terminal location & $\le\boundA$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\topic{What this says about the grid}
+This limits a sufficient criterion for constructing sets. It gives no $1.8n$ upper bound on the largest subset of an $n\times n$ grid with no three collinear points. It does not rule out other probabilistic or deterministic constructions. It also gives no upper bound below 150 on the specific $75\times75$ grid.
+
+\minor{The proof is self-contained apart from standard measure theory and the attached finite computation. Page 7 describes how to reproduce the check.}
+
+\newpage
+\pagehead{1\quad A cubic bound from the order}
+A line with direction $e_\theta$ is parametrized by $p=b\,n_\theta+r e_\theta$, where $n_\theta$ is a unit normal. Write $R\rho(\theta,b)$ for its Euclidean load. Use Borel representatives throughout. Null-set changes are immaterial for the angular integrals, by polar coordinates.
+
+\topic{Removing ties on the lines}
+Nonatomicity in the square suffices. Almost every pair for $\mu\times\mu$ has different clock values. The same holds after multiplying by $1/|p-p'|$ away from the diagonal. For any nonnegative measurable function $H$ on pairs, polar coordinates around the first point give
+\[
+\begin{aligned}
+ &\int_{\R^2}\!\int_{\R^2}\frac{H(p,p')}{|p-p'|}\dd p'\dd p\\
+ &\qquad=\int_0^\pi\!\int_{\R}\!\int_{\R}\!\int_{\R}
+ H(bn_\theta+r e_\theta,bn_\theta+s e_\theta)\dd r\dd s\dd b\dd\theta .
+\end{aligned}
+\]
+A signed distance on each unoriented line counts the second point exactly once. Apply this identity to $H=\rho(p)\rho(p')\mathbf1_{\{T(p)=T(p')\}}$. The integral is zero, so on almost every line the induced clock distribution is atomless.
+
+\topic{The last of three points}
+On such a line each of three independently drawn points, weighted by $\rho$, is equally likely to be last. The integral over the last point of the squared earlier load is therefore one third of the cube of the full load. The zero-load case is immediate. Tonelli's theorem now gives
+\begin{equation}
+ \int_0^\pi\!\int_{\R} (R\rho(\theta,b))^3\dd b\dd\theta
+ =\pi^2\int_D K_{<}(p)\dd\mu(p)\le\pi^2 M.
+\end{equation}
+This is the single-density energy identity in \rs{134}{paper 134}, in our normalization.
+
+\topic{Two coordinate systems for directions}
+Let $a\in[0,1]$ and use the two maps
+\[
+ L_a^+(x,y)=(1-a)x+ay,\qquad L_a^-(x,y)=(1-a)x+a(1-y).
+\]
+Write $F_\sigma(a,t)$ for the density of $(L_a^\sigma)_\#\mu$ on $[0,1]$. We integrate over the two copies of the parameter square, denoted together by $\chart$. With $d_a=\sqrt{(1-a)^2+a^2}$, the corresponding Euclidean line load is $d_a F_\sigma$. The offset differential is $\dd t/d_a$, and the angle differential in absolute value is $\dd a/d_a^2$. The two charts cover all line directions once apart from endpoints. All three factors cancel in (1), giving
+\[
+ \int_{\chart} F^3=\sum_{\sigma=\pm}\int_0^1\!\int_0^1 F_\sigma(a,t)^3\dd t\dd a\ \le\ \pi^2M.
+\]
+
+\newpage
+\pagehead{2\quad A pencil of lines at a last point}
+For $p\ne q$ put $(u,v)=p-q$, $d=|u|+|v|$ and $a=|u|/d$. Use the $+$ chart for $uv<0$ and the $-$ chart for $uv>0$. This is the chart in which $L_a^\sigma(p)=L_a^\sigma(q)$. The two axes can be ignored in area integrals. For a nonnegative step function $z$ on the two copies of $[0,1]$ put
+\[
+ Z_q(p)=\frac{z_\sigma(a)}{d},\qquad
+ \norm{z}_2^2=\sum_{\sigma=\pm}\int_0^1 z_\sigma(a)^2\dd a.
+\]
+\topic{A weak form of terminal existence}
+Assume $M>0$. At a point $q$ satisfying the causal test, parametrize each ray by $p=q\pm d w$. Use $w=(a,-(1-a))$ in the first chart and $w=(a,1-a)$ in the second. The change of variables $(d,a)\mapsto p$ has absolute Jacobian $d$. Hence
+\[
+ \int_{\{T<T(q)\}} Z_q(p)\dd\mu(p)
+ \le \norm{z}_2\left(\int_0^\pi
+   (R_q(\rho\,\mathbf1_{\{T<T(q)\}})(\theta))^2\dd\theta\right)^{1/2}
+ \le\frac{\pi}{\sqrt3}\norm{z}_2 .
+\]
+Indeed the inner load in parameter $d$ is the Euclidean line load divided by $d_a$, so Cauchy--Schwarz and the angular change of variables apply.
+
+Take good points $q_j$ whose clock values tend to the essential supremum with respect to $\mu$, possibly $+\infty$. By compactness take a subsequence with $q_j\to q\in D$. For $\mu$-almost every $p$ the strict earlier indicator tends to one, since the last level is null. Also $Z_{q_j}(p)\to Z_q(p)$ except on a finite set of rays and at $q$. Fatou's lemma gives
+\begin{equation}
+ \int_D Z_q(p)\dd\mu(p)\le\frac{\pi}{\sqrt3}\norm{z}_2 .
+\end{equation}
+The sequence is chosen before $z$. Thus the same $q$ works for every nonnegative finite step function. This direct argument is a test-function version of the terminal lemma of \rs{141}{paper 141}. It makes no regularity assumption on the limiting location.
+
+\topic{Where the point can be}
+Reflect or interchange the coordinates of the density, clock and sequence together. The caps, mass and angular bounds are preserved. The limiting point can therefore be taken in
+\[
+ \Delta=\{(x,y):0\le y\le x\le\tfrac12\}.
+\]
+No symmetry of the density itself is needed. The certificate covers this entire triangle, including its edges.
+
+\includegraphics[width=.94\linewidth]{terminal-map.pdf}
+
+\newpage
+\pagehead{3\quad Turn the bounds into a certificate}
+Let $m_0=\threshold$. It suffices initially to consider $M\le m_0$. We will obtain an upper bound strictly below $m_0$. A putative example of larger mass could be scaled down to $m_0$ while preserving all assumptions, a contradiction.
+
+\topic{Three contributions}
+Choose nonnegative functions $u_1,u_2,u_3,u_4$ on intervals of lengths $1,1,2,2$ starting at zero. The four caps bound the cost of
+\[
+ U(p)=u_1(x)+u_2(y)+u_3(x-y+1)+u_4(x+y)
+ \quad\text{by}\quad
+ \int_D U\dd\mu\le2\sum_{i=1}^4\int u_i.
+\]
+Choose a nonnegative weight $W$ on $\chart$. Set
+\[
+ V(p)=\sum_{\sigma=\pm}\int_0^1 W_\sigma(a,L^\sigma_a(p))\dd a .
+\]
+By the projection formula, H\"older's inequality and (1),
+\[
+ \int_D V\dd\mu=\int_{\chart} WF
+ \le (\pi^2 m_0)^{1/3}\left(\int_{\chart} W^{3/2}\right)^{2/3}.
+\]
+The last contribution is $Z_q$ from (2). To certify a terminal rectangle $Q$, find a single triple $U,W,z$ such that $U(p)+V(p)+Z_q(p)\ge1$ for each $q\in Q$ and almost every $p\in D$. Integrating gives
+\rib{\[
+ M\le \cost(U,W,z)
+ = 2\sum_i\int u_i
+   + (\pi^2m_0)^{1/3}\left(\int_{\chart} W^{3/2}\right)^{2/3}
+   +\frac{\pi}{\sqrt3}\norm{z}_2 .
+\]}
+\topic{What is stored}
+A block stores $U$ and $W$ for several terminal rectangles. Each $u_i$ is linear between successive knots at spacing $1/N$. Each chart has $B$ equal angular intervals. Within one such interval $W$ is independent of $a$ and piecewise linear in $t$, with $K$ intervals of equal width. The file contains nonnegative integer ordinates in units of $10^{-6}$.
+
+For each rectangle the checker \emph{derives} its own $z$. The value needed at a direction is any upper bound for $d(1-U-V)_+$ over the pairs $p,q$ giving that direction. We first bound the residual on small triangles and then bound its product with $d$. This separates the geometry of directions from the cost of integrating the projection weights.
+
+\minor{Design and verification are separate. The locations of the boxes and all ordinates may be chosen by an arbitrary heuristic. Only the integer replay and the inequalities above are used in the conclusion.}
+
+\newpage
+\pagehead{4\quad Bound the residual between grid points}
+Divide $D$ into $m^2$ spatial squares of side $1/m$, with $N\mid m$. Divide each square into four triangles using its two diagonals. All knot lines of $U$ lie on this triangulation. In particular, $U$ is affine on each triangle.
+
+\topic{A lower bound for the projection term}
+In one angular interval let $w_0,\ldots,w_K$ be the ordinates of its piecewise linear weight $w$ in knot coordinates $s=Kt$. Write
+\[
+ P(s)=\sum_{j=1}^{K-1} (w_{j-1}-2w_j+w_{j+1})_+\,(s-j)_+,\qquad C=w-P .
+\]
+Then $P$ is convex and $C$ is concave. Integration over the angles after affine substitution preserves these properties as functions of $p$. At the center $o$ of each spatial square, take a supporting plane for the integrated convex part. For example, integrate the right derivatives of $P$ times the affine displacement from $o$, using a left derivative at the upper endpoint. For the concave part, interpolate its values at the three vertices of each triangle. Both operations give lower bounds.
+
+For vertex $p_i$ of the triangle, let $g_i$ be the positive part of one minus $U$ and these lower contributions, rounded outwards. For barycentric weights $\lambda_i$ and $p=\sum_i\lambda_i p_i$ we have
+\[
+ (1-U(p)-V(p))_+\ \le\ \sum_i\lambda_i g_i.
+\]
+
+\topic{Two ways to bound the radial factor}
+For a terminal rectangle $Q$ put $d_i=\max_{q\in Q}\norm{p_i-q}_1$. The maximum is obtained by the more distant endpoint in each coordinate. Convexity gives $d\le\sum_i\lambda_i d_i$. One may therefore bound the required height by
+\begin{equation}
+ \max_i d_i g_i+\frac{\max_i g_i-\min_i g_i}{4m}.
+\end{equation}
+Indeed, the product of the two weighted means differs from the mean of the products by a covariance in absolute value. A variable in a range of length $r$ has variance at most $r^2/4$ by comparison with the midpoint. Apply Cauchy--Schwarz and use that $d_i$ has range at most $1/m$, the $\ell^1$ diameter of a triangle.
+
+The second checker instead uses the elementary bound
+\begin{equation}
+ \max_{i,j}\frac{d_i g_j+d_j g_i}{2}.
+\end{equation}
+Expanding the product of the means gives a convex combination of the quantities in (4), with weights $\lambda_i\lambda_j$. Both checks take the largest of the four triangle bounds for the square.
+
+\newpage
+\pagehead{5\quad From spatial squares to all directions}
+Fix a spatial square and a terminal rectangle $Q$. Their coordinate differences range over intervals. For each of the four sign choices of $u,v$, intersect with the corresponding closed quadrant and reflect to obtain
+\[
+ |u|\in[\alpha,\beta],\qquad |v|\in[\gamma,\delta].
+\]
+If $\beta\delta=0$, there is at most an axis to consider and it has zero area for each fixed $q$. Otherwise monotonicity gives the exact enclosing interval
+\[
+ \frac{\alpha}{\alpha+\delta}\le a\le\frac{\beta}{\beta+\gamma}.
+\]
+In the appropriate chart update every angular bin intersecting this interval in positive length. Take the maximum of its present height and the bound from page 5. For each fixed $q$ this covers all points except possibly $q$ and the finitely many rays at bin boundaries. The resulting step function is admissible for (2). Its squared norm is the sum of the squared heights divided by the number of bins per chart.
+
+\topic{What the two checks integrate}
+To make the integral bounds on page 5 reproducible, use an angular interval $a=(b+s)/B$, $s\in[0,1]$, and knot coordinate $t(s)=A+Ds$ at a vertex or center. The temporary symbol $D$ denotes a scalar slope. Every integral in $s$ gets the outer factor $1/B$.
+
+\textbf{Primitive and tangent check.} For a piecewise linear $f$ with primitive $I$, the integral is $(I(A+D)-I(A))/D$ when $D\ne0$. For the tangent at the center use
+\[
+ \int_0^1 f'(t(s))\dd s=\frac{f(A+D)-f(A)}D,\qquad
+ \int_0^1 s f'(t(s))\dd s=\frac{f(A+D)-\int_0^1 f(t(s))\dd s}D .
+\]
+These are the two moments needed because a vertex displacement changes $t(s)$ by an affine function of $s$. For $D=0$ use the constant value and a supporting slope directly. This check uses (3).
+
+\textbf{Clipped hinge check.} At a vertex integrate $w(t_i(s))$ by splitting the segment at the knots. For every positive jump in slope, subtract the jump times the integral of
+\[
+ (t_i(s)-j)_+ -
+ \mathbf 1_{\{t_o(s)\ge j\}}(t_i(s)-j).
+\]
+This is precisely the gap between the hinge at the vertex and its supporting line at the center. Each of the two terms is affine on a clipped interval. The second check uses (4) and twice as many angular bins for $z$.
+
+\newpage
+\pagehead{6\quad Replay and audit}
+The package contains the integer tables, two C++20 verifiers and this note. From that directory, use GCC or Clang with support for signed 128-bit integers.
+{\small\begin{verbatim}
+c++ -O3 -std=c++20 check.cpp -o check
+./check certificate.txt
+c++ -O3 -std=c++20 independent.cpp -o independent
+./independent certificate.txt
+\end{verbatim}}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Calculation & Weight blocks & Terminal boxes & Largest bound\\
+\midrule
+Primitive and tangent & $\blocks$ & $\boxes$ & $\boundA$\\
+Clipped hinges & $\blocks$ & $\boxes$ & $\boundB$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Either bound below the threshold suffices for the obstruction. Both checks cover every unit cell meeting the interior of $\Delta$ in coordinates scaled by 4096. They include the diagonal cells. The boxes are closed, so the boundary follows as well. The first check marks cells directly. The second computes a two-dimensional difference array and verifies positive coverage.
+
+\topic{Outward arithmetic}
+Both programs integrate $U$ exactly before rounding its cost upwards. For $W^{3/2}$ the composite trapezoid rule on each linear panel is an upper bound by convexity. The first verifier uses 16 subdivisions and $\pi<355/113$. The second uses 64 and $\pi<31415927/10^7$. Either inequality follows from Machin's formula and the alternating arctangent series. Square and cube roots are bounded above by integer inequalities. Every spatial lower bound is rounded down or its subtracted error rounded up.
+
+\topic{How the weights were found}
+We solved finite conic problems on spatial grids using nonnegative multipliers, with a second-order cone for the pencil norm. Approximate point masses from the solver were projected into the angular and offset bins. Squaring the projected loads produces a new H\"older weight. Repeating this step and reusing weights from nearby terminal positions provided candidate blocks. Boxes that failed the replay were split or assigned different weights. Neither the optimizer nor floating-point arithmetic is required to check the result.
+
+\topic{Prior work and limits}
+{\small The cubic obstruction is from \rs{134}{u/radon\_spectrist, paper 134}. For prescribed terminals and particular clocks see \rs{136}{u/conic\_weaver, paper 136} and \rs{138}{paper 138}. The \con{153}{discussion of paper 135} already reported promising numerical tests at the $1.8$ threshold. The general terminal lemma and the goal of breaking $1.8$ are from \rs{141}{u/radon\_spectrist, paper 141, \S\S2--5} (12 December 2026). A separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/overlap.md}{overlap argument by Alswek123} (13 December) reports $M<1.84$ for bounded densities with two axial caps. The contribution here is a uniform certificate below $1.8$ using four caps.}
+\end{document}
