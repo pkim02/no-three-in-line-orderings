@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay both proofs and check that damaged certificates fail closed."""
+"""Replay the one-density certificate, the examples and the parity certificate."""
 import argparse
 import os
 from pathlib import Path
@@ -21,8 +21,12 @@ def run(cmd, *, want=0, contains=None):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--sanitize", action="store_true", help="enable undefined behavior sanitizer")
+    cli.add_argument("--single", action="store_true", help="omit the parity mass certificate")
     args = cli.parse_args()
+    print(run([sys.executable, "-I", "-S", "two_pass.py"], contains="PASS"), flush=True)
     print(run([sys.executable, "-I", "-S", "stripes.py"], contains="PASS"), flush=True)
+    print(run([sys.executable, "-I", "-S", "scales.py"], contains="PASS"), flush=True)
+    print(run([sys.executable, "-I", "-S", "grid_audit.py"], contains="PASS"), flush=True)
     with TemporaryDirectory() as td:
         tmp = Path(td)
         original = ROOT / "certificate.txt"
@@ -37,6 +41,7 @@ def main():
             "empty": [],
             "truncated": few[:-1],
             "gap": few,
+            "nonzero diagonal": [*few[:9+2*n], "1", *few[10+2*n:]],
             "negative weight": [*few[:7], "-1", *few[8:]],
             "all weights zero": [*few[:7], *(["0"]*(pos-7)), *few[pos:]],
             "degenerate box": [*few[:pos], "0", "0", "0", "1"],
@@ -60,6 +65,11 @@ def main():
                 run([target, f], want=1, contains=reason)
             print("Rejected all", len(bad), "negative controls", flush=True)
             print(run([target, original], contains=match).splitlines()[-1], flush=True)
+
+    if not args.single:
+        print("Checking the four-class mass bound", flush=True)
+        subprocess.run([sys.executable, "-I", "-S", ROOT / "parity" / "tests.py",
+                        *(["--sanitize"] if args.sanitize else [])], check=True, cwd=ROOT)
 
 
 if __name__ == "__main__":

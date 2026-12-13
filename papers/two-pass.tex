@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{Two passes through the same grid}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace TWO PASSES}
+\input{style.tex}
+\usepackage{graphicx}
+\newcommand{\fr}{\operatorname{frac}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\IR}{\int_0^\pi}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\LHS}{\mathcal R}
+\newcommand{\prell}{\href{https://arxiv.org/abs/2612.12629}{Prellberg, Theorem 2}}
+\newcommand{\sweeps}{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/periodic.md}{Alswek123, \emph{Reduction of ordered grid sweeps to finite periodic tables}}}
+\begin{document}
+\headline{Two passes through the same grid}
+\minor{Parity can change whether a given macroscopic profile passes the ordered test}
+Assign a nonnegative weight $m_i$ to each site of $\{0,\ldots,n-1\}^2$. In a total order $\prec$, the cost at site $i$ is
+\[
+ B_i=\frac{1}{\log n}\sum_{\substack{j\prec k\prec i\\j,k,i\ \mathrm{collinear}}}m_jm_k.
+\]
+Think of the pairs on earlier sites as potential obstructions to using $i$. The sufficient criterion of \prell\ asks for a uniform margin below one, together with small weights and line loads below two by a fixed margin.
+
+\rib{\textbf{Theorem 1.} The following two arrays have the same constant limiting profile $13/10$. Their tests have opposite outcomes.
+\begin{itemize}
+\setlength{\itemsep}{4pt}
+\item Give every site weight $1.3/n$. For \emph{every} order, the last site has $B_i>1.027$ for all sufficiently large $n$.
+\item Give sites with both coordinates even weight $1.6/n$ and all others $1.2/n$. Visit the even-even sites first, then all other sites. Within each pass visit columns from left to right. Break ties arbitrarily. For all sufficiently large $n$, \emph{every} site has $B_i<0.996$.
+\end{itemize}
+Every line has total weight at most $1.6$ in either array.}
+
+\includegraphics[width=\linewidth]{passes.pdf}
+\topic{What is held fixed}
+Use the cell centers $p_i=(i+(1/2,1/2))/n$ in $D=\sq$. In either array, for every continuous function $\varphi$,
+\[
+ \frac1n\sum_i m_i\varphi(p_i)\longrightarrow\frac{13}{10}\int_D\varphi.
+\]
+This follows by Riemann sums on each parity class. Each line has at most $n$ grid sites. The statement distinguishes two ways of implementing one profile. Other profiles already give larger lower bounds for the no-three-in-line problem.
+
+\topic{A consequence for a common ordering}
+Pages 2--3 prove the grid result. Pages 4--5 apply the same calculation to the second question of \rs{141}{rStation paper 141, \S5}. There, even the cost of the \emph{average density} can exceed one everywhere, although all active classes pass under one shared clock. Averaging the densities before squaring therefore does not save the proposed terminal conclusion.
+
+\newpage
+\pagehead{1\quad The calculation on a square}
+Through $p=(x,y)$ draw a line at angle $\theta\in[0,\pi)$. Let $L,R$ be the lengths of its portions in $D$ to the left and right of $p$. Ignore the single vertical direction. For an angular load $U$ write $Q(U)=3\pi^{-2}\IR U^2\dd\theta$.
+
+\topic{Two elementary chord identities}
+We have
+\begin{equation}
+ \IR L^2\dd\theta=2x,\qquad \IR R^2\dd\theta=2(1-x).
+\end{equation}
+For positive slope $s$, the horizontal extents are $\min(x,y/s)$ and $\min(1-x,(1-y)/s)$. The length factors cancel the denominator of $\dd\theta=\dd s/(1+s^2)$. For negative slopes exchange $y$ and $1-y$ and use the absolute slope. Now $\int_0^\infty\min(u,v/s)^2\dd s=2uv$, by splitting at $v/u$, with zero cases immediate.
+
+Put $F(u,v)=\min(u,v)(2+\log(\max(u,v)/\min(u,v)))$, zero when $uv=0$. Splitting at $a/x$ and $b/(1-x)$ gives
+\[
+ \int_0^\infty\min(x,a/s)\min(1-x,b/s)\dd s=F(xb,(1-x)a).
+\]
+The function $F$ is homogeneous and concave. Indeed $F(u,v)=vF(u/v,1)$ and $F(r,1)$ equals $r(2-\log r)$ up to $1$ and $2+\log r$ thereafter. Both pieces are concave and the derivatives match. Adding the two slope signs yields
+\begin{equation}
+ I=\IR LR\dd\theta=F(x(1-y),(1-x)y)+F(xy,(1-x)(1-y))\le F(x,1-x).
+\end{equation}
+
+\topic{One early class and three late ones}
+For the uniform last site, (1) gives $Q(1.3(L+R))\ge6(1.3)^2/\pi^2>1.027$. For the two passes, the alternating residues on page 3 give the following loads. Put $a=4/5$, $h=6/5$, $b=7/5$. The first pass has cost $Q(aL)=6a^2x/\pi^2$. The second pass has cost
+\[
+ \frac{Q(bL+aR)+2Q(hL)}3
+ =\frac{2}{\pi^2}\big[(b^2+2h^2)x+a^2(1-x)+abI\big].
+\]
+In the upper bound using (2), reflection to $x\ge1/2$ can only increase the expression. Write $t=1-x$. Since $b^2+2h^2=121/25$ and $ab=28/25$, the result is at most
+\begin{equation}
+ \frac{2}{25\pi^2}\left[121+28t\left(\log(1/t)-\tfrac74\right)\right]
+ \ \le\ \frac{2}{25\pi^2}\left(121+\frac{28}{15}\right)<0.996 .
+\end{equation}
+Here we dropped $t\log(1-t)\le0$. The maximum of $t(\log(1/t)-7/4)$ is $e^{-11/4}<1/15$, by the first seven terms of the exponential series. All endpoint limits are included. The upper envelope in (2) is attained at $y=1/2$.
+
+\includegraphics[width=\linewidth]{chords.pdf}
+
+\newpage
+\pagehead{2\quad Why these costs apply to the grid}
+Take one primitive integer tangent $v$ from each sign pair with $0<\norm{v}_\infty\le n$, of angle $\theta_v\in[0,\pi)$. Write $|v|$ for Euclidean length and set
+\[
+ c_v=\frac{\pi^2}{6\log n\,|v|^2},\qquad
+ X_v=|v|\sum_{\substack{j\prec i\\j-i\ \mathrm{parallel\ to}\ v}}m_j .
+\]
+Every other site is on just one of these lines through $i$. Expanding the squares gives
+\[
+ B_i=\frac{3}{\pi^2}\sum_v c_v X_v^2-\frac{\sum_{j\prec i}m_j^2}{2\log n}.
+\]
+The last term is uniformly $O(1/\log n)$. The vertical direction also costs $O(1/\log n)$, independently of ties within a column.
+
+\topic{The residues alternate}
+For nonvertical $v$, evaluate the lengths at $p_i,\theta_v$. Up to uniform error $O(|v|/n)$, the uniform array at its last site gives $X_v=1.3(L+R)$. In the first pass $X_v=aL$ to the same accuracy, since only every other site to the left has been visited. In the second pass the parity classes along the line alternate between $i\bmod2$ and $(i+v)\bmod2$. There are three possible nonzero residues for $v$.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For one of them the partner is even-even. The earlier load is $bL+aR$ to the stated accuracy, with $b=(1.6+1.2)/2$ and $a=1.6/2$.
+\item For the other two the partner is also late. The earlier load is $hL$ to that accuracy.
+\end{itemize}
+These error bounds follow by counting a progression of step $2|v|/n$ on each segment. The loads are uniformly bounded and $\sum_v c_v|v|/n=O(1/\log n)$, so squaring and summing preserves an $o(1)$ error.
+
+\topic{One third of each angle interval}
+For any sector of angle $\gamma$ and radius $T$, the count in each nonzero parity among primitive vectors is $\gamma T^2/(6\zeta(2))+O(T\log(2T))$. Indeed M\"obius inversion uses only odd divisors $k$, with main term $\gamma T^2/(8k^2)$ before multiplication by $\mu(k)$ and error $O(T/k+1)$ for $k\le T$. Partial summation gives $c_v$-weight tending to $\gamma/3$ per residue. The square cutoff instead of a disk changes this by $O(1/\log n)$.
+
+This convergence suffices uniformly in the pivot. Outside arbitrarily small angle intervals about the coordinate axes the lengths are jointly continuous on the compact parameter set, by the formulas on page 2. Approximate uniformly by angular steps there and use boundedness on the omitted intervals. Thus the grid costs converge uniformly to the respective expressions on page 2 evaluated at the moving sites. This proves Theorem 1.
+
+\topic{The exact threshold for uniform weights}
+For weight $c/n$ the last site has cost at least $6c^2/\pi^2-o(1)$ in any order. A single left-to-right pass has limiting cost $Q(cL)=6c^2x/\pi^2$. Thus the best possible maximum tends to $6c^2/\pi^2$. For every $\pi/\sqrt6<c\le1.3$, rescaling the two passes by $c/1.3$ gives the same separation.
+
+\minor{Prior work. The even-column example of \sweeps, \S2, shows that equal spatial limits can have different total cubic costs. Here parity changes the feasibility of the pointwise inequalities even after optimizing the order of the uniform array.}
+
+\newpage
+\pagehead{3\quad One clock for all four classes}
+For an arclength integral $R_p f(\theta)$ over the line in $D$ through $p$, set $K[f](p)=Q(R_p f)$. The parity model of \rs{141}{paper 141} uses four nonnegative profiles $\rho_i$ and one clock $T$. Put $f_{ij}=(\rho_i+\rho_j)/2$ and $\bar\rho=\sum_i\rho_i/4$. The causal test at an active point $p$ of class $i$ is
+\[
+ \cost_i(p)=\frac13\sum_{j\ne i}K[f_{ij}\mathbf1_{\{T<T(p)\}}](p)\le1 .
+\]
+For the full test drop the clock restriction. By convexity the average of the four full costs is at least $K[\bar\rho](p)$, since the average of the six pair means is $\bar\rho$.
+
+\rib{\textbf{Theorem 2.} One shared clock allows $\cost_i(p)<0.996$ wherever $\rho_i(p)>0$ while $K[\bar\rho](p)>1.027$ at every point of the closed square. All individual and pair loads in primitive parameters are strictly below two. The profiles can be smooth with disjoint compact supports and the clock polynomial with no atoms on any line.}
+
+\topic{Turn the two passes into one ordering}
+Take $N=10^{12}$ and assign $p$ to band $i$ according to the fractional part of $N|p|^2$ in four successive half-open windows with endpoints
+\[
+ 0,\quad 4/13,\quad 7/13,\quad 10/13,\quad 1 .
+\]
+Set $\rho_i=26/5$ on its band and zero elsewhere. Thus $\bar\rho=1.3$ everywhere. Set $T(p)=x$ on band zero and $T(p)=x+2$ elsewhere. The average heights over one period are $v=1.6$ and $h=1.2$ for each other class.
+
+\topic{Every segment has nearly its prescribed load}
+For any line segment $J\subset D$ and $d_0=v$, $d_1=d_2=d_3=h$,
+\begin{equation}
+ \left|\int_J(\rho_i-d_i)\dd s\right|\le\delta=10/\sqrt N=10^{-5}.
+\end{equation}
+Measure signed distance from the point on the line closest to the origin and multiply by $\sqrt N$. The phase becomes $t^2+\beta$. The part with $|t|\le1$ costs at most eight since $|\rho_i-d_i|\le4$. On either tail substitute $u=t^2$. The periodic difference has zero mean. Its integral over any interval has magnitude at most $d_i$, since after removing whole periods both nonnegative terms have integral at most $d_i$. Integration by parts against the decreasing weight $1/(2\sqrt u)$ costs at most $d_i/2$ per tail. Restoring the scale proves (4).
+
+A primitive integer step parametrizes the chord by an interval of length at most one, so individual loads are at most $1.6+\delta$. Full pair loads in arclength are at most $1.4\sqrt2+\delta<2$.
+
+\newpage
+\pagehead{4\quad Keeping the margins}
+\topic{The clock on the bands}
+For an active pivot, the earlier part of each class is obtained by taking its whole band, the part to the left, or the empty set. For a nonvertical line this amounts to integrating each profile on a single segment. Estimate (4) gives an error at most $\delta$ for each earlier pair load compared with the constant profiles and two separate passes.
+
+Thus an active early class sees three copies of $aL$, up to that error. An active late class sees $bL+aR$ once and $hL$ twice, to the same accuracy. Both the old and new pair loads are below two. The error in each cost is at most $12\delta/\pi$ by the difference of squares. The active costs remain below $0.995958$. The full bound follows directly from $\bar\rho=1.3$ and (1).
+
+\topic{Smooth profiles with disjoint closed supports}
+Take smooth nonnegative minorants $\sigma_i\le\rho_i$ supported compactly inside the open bands and open square, with mass loss less than $10^{-12}$ per class. The boundaries are finitely many arcs and segments of area zero, so smooth cutoffs on compact subsets suffice. The supports are disjoint. All earlier loads under the old clock can only decrease.
+
+Write $F=\bar\rho$ and $G=\sum_i\sigma_i/4$. Both mean line loads are below two. Polar coordinates about $p$ and a split at $r=10^{-6}$ give, for every $p\in D$,
+\[
+ 0\le K[F](p)-K[G](p)\le\frac{12}{\pi^2}\int_D\frac{F(q)-G(q)}{|p-q|}\dd q
+ \le\frac{12}{\pi^2}\left(2\pi\cdot1.3r+\frac{10^{-12}}{r}\right).
+\]
+In particular $K[G]>1.027$ everywhere.
+
+\topic{A single polynomial clock}
+The squared radii of the early and late supports form disjoint compact sets. Prescribe offsets zero and two on them respectively, interpolate continuously on $[0,2]$, and approximate uniformly within $\varepsilon=10^{-16}$ by a nonconstant polynomial $P$. Use $T=x+P(|p|^2)$. Along each line this polynomial is nonconstant, so its level sets have zero length.
+
+The two passes stay in order. Within a pass any extra earlier sites are at most $2\varepsilon$ ahead in $x$. For $|\cos\theta|\ge\eta=10^{-8}$ this adds at most $e=(13/5)2\varepsilon/\eta$ per pair load, since only one class can be present. The remaining angles have measure below $4\eta$. The increase in cost is bounded by $12e/\pi+48\eta/\pi^2$. The final active costs are still below $0.996$.
+
+\minor{Run \texttt{python3 -I -S two\_pass.py} to verify the numerical margins. For related periodic limits see \sweeps. The proof above only requires counting progressions and primitive directions.}
+\end{document}

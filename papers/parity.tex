@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{A mass bound for four parity classes}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace FOUR-CLASS BOUND}
+\input{style.tex}
+\input{parity-results.tex}
+\usepackage{graphicx}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\cha}{\mathcal P}
+\newcommand{\av}{\mathcal A}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\single}{\href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/ceiling.pdf}{\emph{A uniform ceiling for causal no-three-in-line constructions}}}
+\newcommand{\twopass}{\href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/two-pass.pdf}{\emph{Two passes through the same grid}}}
+\newcommand{\disc}{\href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/transfer.pdf}{\emph{A last point for ordered grid sweeps}}}
+\begin{document}
+\headline{A mass bound for four parity classes}
+\minor{A computer-assisted inequality using the three pairs incident to the last class}
+A terminal point can control one class and fail to control the average, even for a common ordering. The example in \twopass\ shows this. We give a bound that needs only the information from the last class.
+
+\topic{The four-class model}
+On $D=\sq$ take four integrable densities $\rho_i\ge0$, $i=0,1,2,3$, with measurable clocks $T_i$ whose distributions under $\rho_i\,\dd p$ have no atoms. The clocks may coincide. Write
+\[
+ \bar\rho=\tfrac14\sum_i\rho_i,\qquad M=\int_D\bar\rho,\qquad
+ f_{ij}=\tfrac12(\rho_i+\rho_j),\qquad
+ f_{ij}^{<t}=\tfrac12\left(\rho_i\mathbf1_{\{T_i<t\}}+\rho_j\mathbf1_{\{T_j<t\}}\right).
+\]
+Extend densities by zero. Let $R_p f(\theta)$ denote the arclength integral along the line through $p$ at angle $\theta$. Put
+\[
+ K[f](p)=\frac3{\pi^2}\int_0^\pi (R_p f(\theta))^2\dd\theta,\qquad
+ \cost_i(p)=\frac13\sum_{j\ne i}K[f_{ij}^{<T_i(p)}](p).
+\]
+This is the pair model of \rs{141}{rStation paper 141, \S4}, allowing different clocks on the four copies of the square.
+
+\rib{\textbf{Theorem.} Assume that both coordinate marginals of $\bar\rho\,\dd p$ have densities at most two almost everywhere and that $\cost_i(p)\le1$ for $\rho_i\,\dd p$-almost every $p$, for each $i$. Then $M\le\parityA<1.84$.}
+
+There is no common terminal assumption. Only the mean has row and column caps. Each of the four clocks may be nonmonotone. This gives a limit on the sufficient test for an ordered construction, with no restriction on the size of sets built by other means.
+
+\topic{A discrete consequence}
+The proof uses just the coordinate caps and two limiting inequalities on page 2. These also apply to arbitrary total orders of grid sites under the hypotheses of \disc\ with $d=2$. In particular the four parity classes may have different spatial profiles. Finer fixed residue classes must be balanced within each parity class, for the final masses alone.
+
+\minor{For the one-density method a separate certificate gives $1.779680$ using the two coordinate caps. See \single.}
+
+\newpage
+\pagehead{1\quad What one last class controls}
+Write $Rf(\theta,b)$ for the integral over the line of direction $\theta$ and signed normal offset $b$. Put $\energy(f)=\pi^{-2}\int_0^\pi\int_\R (Rf)^3\dd b\dd\theta$.
+
+\topic{The average cubic cost}
+For the pair $i,j$ use the two copies of each line with mass elements $\rho_i/2$ and $\rho_j/2$ in arclength. Almost every line has an atomless clock distribution on each copy, by the polar change of variables on page 2 of \single. Their sum is also atomless. Among three draws on the two copies, each is equally likely to be last. Integrating in offset and angle gives
+\[
+ \energy(f_{ij})=\tfrac12\int_D\!\left(\rho_i(p)K[f_{ij}^{<T_i(p)}](p)
+                   +\rho_j(p)K[f_{ij}^{<T_j(p)}](p)\right)\dd p .
+\]
+Thus $\frac16\sum_{i<j}\energy(f_{ij})=\frac14\sum_i\int_D\rho_i\cost_i\le M$.
+
+\topic{Choose the terminal class}
+Suppose $M>0$. Relabel so class zero has the largest essential upper endpoint among the clocks of the positive-mass classes. Choose good points $q_k$ in this class whose times approach that endpoint, possibly infinite. Extract a subsequence with $q_k\to q\in D$. Put
+\[
+ h=(\rho_1+\rho_2+\rho_3)/3,\qquad g=(\rho_0+h)/2 .
+\]
+Here $g$ averages the three pair means incident to class zero and $h$ averages the remaining three. Thus $g+h=2\bar\rho$ and $0\le h\le 2g$. Convexity gives the first of the following two estimates.
+\rib{\[
+ \energy(g)+\energy(h)\le2M,\qquad
+ \int_D Z_q(p)\,g(p)\dd p\le\frac{\pi}{\sqrt3}\norm z_2 .
+\]}
+The second holds for every nonnegative step function $z$ in the two angular charts defined on page 3. Indeed at $q_k$, the mean of the three incident earlier profiles has kernel at most one by Jensen. The linear angular test on page 3 of \single\ bounds its integral against $Z_{q_k}$. The earlier indicators tend to one almost everywhere for each class measure. Fatou's lemma gives the estimate above. For the discrete application use page 2 of \disc\ and the same averaging, since $K[g](q)\le1$ suffices.
+
+\minor{This step keeps the two groups of pairs separate. Replacing $g$ by the full mean in the terminal test would fail in general.}
+
+\newpage
+\pagehead{2\quad A joint inequality for the two profiles}
+We recall the coordinates of \single. On the two charts $\cha$ use $L^+_a=(1-a)x+ay$ and $L^-_a=(1-a)x+a(1-y)$ for $0\le a\le1$. The projected density $F_f$ of $f$ satisfies $\int_\cha F_f^3=\pi^2\energy(f)$, with measure $\dd a\dd t$ on each chart. For $p-q=(u,v)$ off the axes put $d=|u|+|v|$, $a=|u|/d$ and $Z_q(p)=z_\sigma(a)/d$, with $\sigma=+$ for $uv<0$ and $-$ for $uv>0$. The norm $\norm z_2^2$ sums $\int_0^1 z_\sigma^2$ over the two charts.
+
+\topic{Use the same coordinate weights twice}
+Take nonnegative functions $u_1,u_2$ and set $U=u_1(x)+u_2(y)$. The two coordinate caps imply
+\[
+ \int_D U(g+h)\le4\sum_i\int_0^1 u_i .
+\]
+For $f\in\{g,h\}$ take a nonnegative chart weight $W_f$ and write
+\[
+ V_f(p)=\sum_\sigma\int_0^1 W_{f,\sigma}(a,L^\sigma_a(p))\dd a,\qquad A_f=1-U-V_f .
+\]
+For $0<\lambda<1$, maximizing $wy-\lambda y^3/\pi^2$ over $y\ge0$ gives
+\[
+ \int_D V_f f=\int_\cha W_f F_f
+ \le\lambda\energy(f)+\frac{2\pi}{3\sqrt{3\lambda}}\int_\cha W_f^{3/2}.
+\]
+\topic{Where the relation between the two profiles matters}
+For every possible $q$ in a terminal rectangle, construct a nonnegative step function $z$ such that almost everywhere
+\[
+ z_\sigma(a)\ \ge\ d\max(0,A_g,A_g+2A_h).
+\]
+Then $A_g g + A_h h\le Z_q g$, by $0\le h\le2g$. In particular negative values of $A_g$ can help pay for a positive value of $A_h$. Integrate, use both bounds on page 2 and rearrange to get
+\rib{\[
+ (2-2\lambda) M
+ \ \le\ 4\sum_i\int u_i+
+ \frac{2\pi}{3\sqrt{3\lambda}}\sum_{f=g,h}\int_\cha W_f^{3/2}
+ +\frac{\pi}{\sqrt3}\norm z_2 .
+\]}
+Each block of the certificate uses $\lambda=1/4$. The displayed bound is valid separately for every covered terminal rectangle.
+
+\newpage
+\pagehead{3\quad Reproducing the finite proof}
+The square symmetries put the terminal point in $0\le y\le x\le1/2$. Apply each spatial construction on pages 5--6 of \single\ to $A_g$ and $A_h$ separately, keeping the signs of the upper estimates. At each vertex replace the two estimates $a_i,b_i$ by
+\[
+ c_i=\max(0,a_i,a_i+2b_i).
+\]
+For a point with barycentric weights $\lambda_i$ the residual in the maximum on page 3 is at most $\sum_i\lambda_i c_i$ by convexity. Apply the radial product and angular coverage bounds of the single-density proof to these $c_i$. They give the step function required on page 3.
+
+\topic{Checking the numbers}
+The first program uses primitives and supporting planes, then the covariance estimate for the radial product. The second uses clipped hinges and quadratic Bernstein coefficients. In both programs the integral of $W_f^{3/2}$ is bounded by composite trapezoids, with outward square-root bounds. Its coefficient is rounded by an integer square comparison using an upper bound on $\pi$. Both use the same data and theorem.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Calculation & Blocks & Rectangles & Largest bound\\
+\midrule
+Primitive and tangent & $\parityBlocks$ & $\parityBoxes$ & $\parityA$\\
+Clipped hinges & $\parityBlocks$ & $\parityBoxes$ & $\parityB$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each program checks complete coverage in units of $1/4096$. The rectangles are closed and include every diagonal cell. The larger of the two final estimates suffices.
+
+\topic{Replay}
+From the repository root run \texttt{python3 -I -S parity/tests.py} with a C++20 compiler supporting signed 128-bit integers. The script checks both programs against twelve damaged inputs as well as the full certificate. For a direct replay in the \texttt{parity} subdirectory use
+{\small\begin{verbatim}
+c++ -O3 -std=c++20 check.cpp -o check
+./check certificate.txt
+c++ -O3 -std=c++20 independent.cpp -o independent
+./independent certificate.txt
+\end{verbatim}}
+Each block begins with the spatial mesh, the angular bin count per chart, the number of rectangles and $100\lambda$. It then stores two sets of weights in the one-density format, for $g$ and $h$ respectively, followed by the rectangles. The programs require identical coordinate weights and zero diagonal weights. All table ordinates are in millionths.
+
+\minor{The certificate establishes the stated bound subject to the mathematical reduction and correctness of the integer replay. External mathematical review is pending.}
+\end{document}

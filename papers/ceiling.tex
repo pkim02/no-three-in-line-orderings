@@ -25,11 +25,11 @@ Let $D=\sq$ and let $\rho\ge0$ be an integrable density on $D$, extended by zero
 Assume the following three conditions.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item Each of $x,y,x-y+1,x+y$ has pushforward density under $\mu$ at most two almost everywhere. Thus each of the two diagonal loads uses coordinate length.
+\item The two coordinate marginals of $\mu$ have densities at most two almost everywhere. These are the row and column caps.
 \item $T$ is a measurable real clock whose distribution under $\mu$ has no atoms.
 \item $K_{<}(p)\le 1$ for $\mu$-almost every $p$. This test only charges earlier points.
 \end{enumerate}
-\rib{\textbf{Theorem.} Under these assumptions, $M\le\boundA$. In particular $M<1.8$. The estimate is uniform over the choice of clock. It also holds if one assumes just the four caps and the two integral bounds on pages 2 and 3.}
+\rib{\textbf{Theorem.} Under these assumptions, $M\le\boundA$. In particular $M<1.78$. The estimate is uniform over the choice of clock. It also holds if one assumes just the two caps and the two integral bounds on pages 2 and 3.}
 The proof combines the cubic projection inequality of \rs{134}{paper 134} and the terminal-point idea of \rs{141}{paper 141}. The latter obtained $M\le1.849982133125$. Our certificate covers the continuum of possible terminal locations using $\boxes$ closed rectangles. Its two integer verifiers use different spatial estimates and integral calculations.
 
 \begin{center}
@@ -46,7 +46,7 @@ This certificate & Any terminal location & $\le\boundA$\\
 \end{tabular*}
 \end{center}
 \topic{What this says about the grid}
-This limits a sufficient criterion for constructing sets. It gives no $1.8n$ upper bound on the largest subset of an $n\times n$ grid with no three collinear points. It does not rule out other probabilistic or deterministic constructions. It also gives no upper bound below 150 on the specific $75\times75$ grid.
+This limits a sufficient criterion for constructing sets. It gives no $1.78n$ upper bound on the largest subset of an $n\times n$ grid with no three collinear points. It does not rule out other probabilistic or deterministic constructions. It also gives no upper bound below 150 on the specific $75\times75$ grid.
 
 \minor{The proof is self-contained apart from standard measure theory and the attached finite computation. Page 7 describes how to reproduce the check.}
 
@@ -120,11 +120,11 @@ No symmetry of the density itself is needed. The certificate covers this entire 
 Let $m_0=\threshold$. It suffices initially to consider $M\le m_0$. We will obtain an upper bound strictly below $m_0$. A putative example of larger mass could be scaled down to $m_0$ while preserving all assumptions, a contradiction.
 
 \topic{Three contributions}
-Choose nonnegative functions $u_1,u_2,u_3,u_4$ on intervals of lengths $1,1,2,2$ starting at zero. The four caps bound the cost of
+Choose nonnegative functions $u_1,u_2$ on $[0,1]$. The row and column caps bound the cost of
 \[
- U(p)=u_1(x)+u_2(y)+u_3(x-y+1)+u_4(x+y)
+ U(p)=u_1(x)+u_2(y)
  \quad\text{by}\quad
- \int_D U\dd\mu\le2\sum_{i=1}^4\int u_i.
+ \int_D U\dd\mu\le2\sum_{i=1}^2\int u_i.
 \]
 Choose a nonnegative weight $W$ on $\chart$. Set
 \[
@@ -143,7 +143,7 @@ The last contribution is $Z_q$ from (2). To certify a terminal rectangle $Q$, fi
    +\frac{\pi}{\sqrt3}\norm{z}_2 .
 \]}
 \topic{What is stored}
-A block stores $U$ and $W$ for several terminal rectangles. Each $u_i$ is linear between successive knots at spacing $1/N$. Each chart has $B$ equal angular intervals. Within one such interval $W$ is independent of $a$ and piecewise linear in $t$, with $K$ intervals of equal width. The file contains nonnegative integer ordinates in units of $10^{-6}$.
+A block stores $U$ and $W$ for several terminal rectangles. Each $u_i$ is linear between successive knots at spacing $1/N$. Each chart has $B$ equal angular intervals. Within one such interval $W$ is independent of $a$ and piecewise linear in $t$, with $K$ intervals of equal width. Ordinates are nonnegative integers in units of $10^{-6}$. Two arrays for the diagonal caps in the earlier format must contain only zeros. Both programs enforce this.
 
 For each rectangle the checker \emph{derives} its own $z$. The value needed at a direction is any upper bound for $d(1-U-V)_+$ over the pairs $p,q$ giving that direction. We first bound the residual on small triangles and then bound its product with $d$. This separates the geometry of directions from the cost of integrating the projection weights.
 
@@ -235,5 +235,5 @@ Both programs integrate $U$ exactly before rounding its cost upwards. For $W^{3/
 We solved finite conic problems on spatial grids using nonnegative multipliers, with a second-order cone for the pencil norm. Approximate point masses from the solver were projected into the angular and offset bins. Squaring the projected loads produces a new H\"older weight. Repeating this step and reusing weights from nearby terminal positions provided candidate blocks. Boxes that failed the replay were split or assigned different weights. Neither the optimizer nor floating-point arithmetic is required to check the result.
 
 \topic{Prior work and limits}
-{\small The cubic obstruction is from \rs{134}{u/radon\_spectrist, paper 134}. For prescribed terminals and particular clocks see \rs{136}{u/conic\_weaver, paper 136} and \rs{138}{paper 138}. The \con{153}{discussion of paper 135} already reported promising numerical tests at the $1.8$ threshold. The general terminal lemma and the goal of breaking $1.8$ are from \rs{141}{u/radon\_spectrist, paper 141, \S\S2--5} (12 December 2026). A separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/overlap.md}{overlap argument by Alswek123} (13 December) reports $M<1.84$ for bounded densities with two axial caps. The contribution here is a uniform certificate below $1.8$ using four caps.}
+{\small The cubic obstruction is from \rs{134}{u/radon\_spectrist, paper 134}. For prescribed terminals and particular clocks see \rs{136}{u/conic\_weaver, paper 136} and \rs{138}{paper 138}. The \con{153}{discussion of paper 135} already reported promising numerical tests at the $1.8$ threshold. The general terminal lemma and the goal of breaking $1.8$ are from \rs{141}{u/radon\_spectrist, paper 141, \S\S2--5} (12 December 2026). A separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/overlap.md}{overlap argument by Alswek123} (13 December) reports $M<1.84$ for bounded densities with two axial caps. Here we give a uniform certificate below $1.78$ using the two axial caps.}
 \end{document}

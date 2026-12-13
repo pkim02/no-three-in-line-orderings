@@ -14,7 +14,7 @@ namespace replay {
 using I = int64_t;
 using Big = __int128_t;
 constexpr I D=1000000, Q=4096, num=31415927,den=10000000;
-constexpr int goal=1800000;
+constexpr int goal=1780000;
 static void verify(bool condition,const char *reason) {
     if(!condition){cerr<<"REJECTED: "<<reason<<"\n";exit(1);}
 }
@@ -147,6 +147,7 @@ struct Model {
             for(int i=0;i<=last;++i){
                 int a=get(0,2*D);
                 u[j].push_back(a);
+                verify(j<2||!a,"nonzero diagonal");
                 if(i)sum+=a+u[j][i-1];
             }
         }
@@ -164,7 +165,7 @@ struct Model {
             }
         }
         I area=ceiling(panels,Big(B)*K*128*512*8192);
-        cost+=upper([=](Big c){return 5*Big(den)*den*c*c*c>=9*Big(num)*num*area*area;});
+        cost+=upper([=](Big c){return 50*Big(den)*den*c*c*c>=89*Big(num)*num*area*area;});
         build();
     }
     int test(int x0,int x1,int y0,int y1) const {
@@ -219,7 +220,7 @@ static void run(const char *path){
             int x=get(0,n-1),X=get(x+1,n),y=get(0,n-1),Y=get(y+1,n);
             int c=t.test(x,X,y,Y);
             peak=max(peak,c);
-            verify(c<goal,"mass 1.8 not excluded");
+            verify(c<goal,"mass 1.78 not excluded");
             ++boxes;
             ++difference[x][y];--difference[x][Y];
             --difference[X][y];++difference[X][Y];

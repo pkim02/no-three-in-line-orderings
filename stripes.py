@@ -81,6 +81,7 @@ def causal():
     final = initial + 96*eps/lo**2
     show("Active causal kernels after perturbation",final,False)
     check(final < F("0.9997"))
+    return final
 
 def average():
     _, total, u = products(1)
@@ -108,8 +109,43 @@ def average():
     final = 3*min(left,middle,right)/hi**2
     show("Four-class full average everywhere",final,True)
     check(final > F("1.0004"))
+    return final
+
+def separate(active, full):
+    """Check the elementary margins for the disjoint and smooth variants."""
+    check(active < F("0.99958") and full > F("1.00052"))
+    # Four disjoint windows of length 1/5, separated by gaps of 1/20.
+    windows = [(F(i,4), F(i,4)+F(1,5)) for i in range(4)]
+    for i,(l,r) in enumerate(windows):
+        check((r-l)*5 == 1)
+        check((windows[(i+1)%4][0] - r) % 1 == F(1,20))
+    # Pair densities after restriction to a single class at each site.
+    check(5*max(v+h)/2 < 10)
+    # The phase is 10^16 times squared distance. In distance units
+    # multiplied by 10^8 the central piece costs at most 8, the tails 1.
+    # A pair load on three strips changes by at most the value below.
+    N = 10**16
+    scale = 10**8
+    check(scale*scale == N)
+    discrepancy = (8+1)*F(1, scale)
+    change = 3*max(g+h)*discrepancy
+    check(change < F(54,10**8))
+    check(max(g+h)+change < 2)
+    # The old line load is at most 2 sqrt(2). Both loads are <3.
+    check((3-change)**2 > 8)
+    kernel = 18*change/lo
+    check(kernel < F(4,10**6))
+    # Replace by smooth minorants with at most 10^-16 mass removed
+    # per class. Split the integral with kernel 1/r at radius 10^-8.
+    r = F(1,10**8)
+    smooth = 18/lo**2*(20*hi*r + F(1,10**16)/r)
+    check(smooth < F(2,10**6))
+    check(active + kernel < F("0.9997"))
+    check(full - kernel - smooth > F("1.0004"))
+    show("Disjoint supports, active upper estimate",active + kernel,False)
+    show("Disjoint smooth supports, full lower estimate",full - kernel - smooth,True)
+
 
 if __name__ == "__main__":
-    causal()
-    average()
+    separate(causal(), average())
     print("PASS")

@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{A last point for ordered grid sweeps}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace DISCRETE LIMITS}
+\input{style.tex}
+\input{results.tex}
+\input{parity-results.tex}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sphere}{\Omega_d}
+\newcommand{\reference}{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/periodic.md}{Alswek123, \emph{Reduction of ordered grid sweeps to finite periodic tables}}}
+\newcommand{\basic}{\href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/ceiling.pdf}{\emph{A uniform ceiling for causal no-three-in-line constructions}}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ml}{\mathcal L}
+\newcommand{\en}{\mathrm e}
+\begin{document}
+\headline{A last point for ordered grid sweeps}
+\minor{A direct application of the continuum certificate to a discrete class of weights and orders}
+An order on a large grid can depend on individual lattice sites. It need not resemble any smooth clock. We show how to recover a terminal point of the limiting density from the last small fraction of the mass. The only residue condition is on the final weights. There is no such condition on an initial segment of the order.
+
+\topic{Weights and orders}
+For $i\in\{0,\ldots,n-1\}^2$ put $x_i=(i+(1/2,1/2))/n\in D=\sq$. Give site $i$ mass $m_i=h_i/n\ge0$ and put $M_n=n^{-2}\sum_i h_i$. Allow any total order $\prec$. Assume, along a sequence $n\to\infty$,
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $\sum_i m_i^2=n^{-2}\sum_i h_i^2\le C^2$ with $C$ independent of $n$.
+\item Each row and column has total mass at most $2+o(1)$, uniformly.
+\item At every site $i$ with $m_i>0$, uniformly,
+\[
+ R_i=\sum_{\substack{j\prec k\prec i\\j,k,i\ \mathrm{collinear}}}m_jm_k
+ \ \le\ (1+o(1))\log n .
+\]
+\end{enumerate}
+Call the final weights \emph{balanced modulo refinements of $d$} if, for every fixed multiple $q$ of the fixed integer $d\ge1$, each $r\in(\mathbb Z/q)^2$, and every continuous $\psi$ on $D$,
+\begin{equation}
+ \frac{q^2}{n^2}\sum_{i\equiv r\bmod q}h_i\psi(x_i)
+ -\frac{d^2}{n^2}\sum_{i\equiv r\bmod d} h_i\psi(x_i)\ \longrightarrow\ 0 .
+\end{equation}
+For $d=1$ this asks that every fixed residue class have the same local density as the whole grid. For $d=2$ the four parity classes may have different profiles.
+\rib{\textbf{Theorem.} If (1) holds with $d=1$, then $\limsup M_n\le\boundA<1.78$. If it holds with $d=2$, then $\limsup M_n\le\parityA<1.84$. For general $d$ see pages 2 and 9. The appendix gives a different bound on the distribution of weights without (1) or a mean square bound.}
+\topic{Scope and provenance}
+The mass is the target of a sufficient construction method. In particular, \href{https://arxiv.org/pdf/2612.12629v1}{Prellberg's Theorem 2} uses a uniform bound on $nm_i$, caps in every direction and strict margins. Its orders need not be balanced. Our upper bound applies to its inputs satisfying (1). It gives no upper bound below $2n$ on arbitrary legal sets.
+
+\minor{The logarithmic line measure and Fourier argument build on \reference, \S\S2--3. That draft gives $1.84$ in \S6 for $d=1$ and bounded heights. Here we use a mean square bound and pass directly to a terminal point. We use the two companion mass certificates.}
+
+\newpage
+\pagehead{1\quad What survives in the limit}
+Take a subsequence along which $M_n\to M=\limsup M_n$. Write $S=(\mathbb Z/d)^2$. Passing further to a subsequence, for each $c\in S$ we have
+\[
+ \frac{d^2}{n^2}\sum_{i\equiv c\bmod d} h_i\psi(x_i)
+ \longrightarrow \int_D \rho_c(x)\psi(x)\dd x,\qquad 0\le\rho_c\in L^2(D).
+\]
+Indeed Cauchy--Schwarz and ordinary Riemann sums bound the limit functionals on $L^2$, after extraction on a countable dense family of continuous tests. By (1), all finer profiles are determined. The mean $\bar\rho=\avg_c\rho_c$ has mass $M$ and its coordinate marginals have densities at most two by the row and column bounds.
+
+\topic{The line data}
+Let $\Sphere$ consist of $w\in S$ with $\gcd(w_1,w_2,d)=1$. All finite averages are uniform. For $z\in\mathbb Z/d$ define
+\[
+ f_{w,z}=\frac1d\sum_{c:w\cdot c=z}\rho_c,\qquad
+ g_c=\avg_{w\in\Sphere}f_{w,w\cdot c}.
+\]
+The sum has $d$ terms. For $d=1$ use the single trivial residue in every role. Write $Rf(\theta,u)$ for the arclength integral on the line with unit normal $e_\theta=(\cos\theta,\sin\theta)$ and signed offset $u$. Use zero extensions. Put
+\[
+ \energy(f)=\frac{1}{\pi^2}\int_0^\pi\!\!\int_\R(Rf)^3\dd u\dd\theta ,
+ \qquad K(f,p)=\frac3{\pi^2}\int_0^\pi Rf(\theta,e_\theta\cdot p)^2\dd\theta .
+\]
+\rib{\textbf{Limit conclusion.} We have $\avg_{w,z}\energy(f_{w,z})\le M$. For some $p\in D$ and $c\in S$,
+\[
+ \avg_w K(f_{w,w\cdot c},p)\le1,\qquad K(g_c,p)\le1 .
+\]
+For $M=0$ these hold trivially. Pages 3--8 prove the conclusion for $M>0$.}
+\topic{Consequences}
+When $d=1$ both estimates use $\bar\rho$ itself. The two coordinate caps and the two estimates are precisely the hypotheses needed by the certificate in \basic, pages 2--4. The normal angle here differs by $\pi/2$ from the direction angle there. This proves the bound on page 1.
+
+When $d=2$, the six $f_{w,z}$ are the six pair means. Only the three pairs incident to the terminal class occur in the pointwise bound. This distinction is essential. No single point controlling the average of all six pairs is asserted.
+
+\newpage
+\pagehead{2\quad Count lines on the grid}
+Use one primitive integer normal $v$ of each sign pair with $0<\norm{v}_\infty\le n$, choosing angle $\theta_v\in[0,\pi)$. Write $|v|$ for Euclidean length. For the line $v\cdot i=l$ put
+\[
+ u=\frac{l+v\cdot(1/2,1/2)}{n|v|},\qquad
+ c_v=\frac{\pi^2}{6\log n}\frac1{|v|^2},\qquad
+ X_b(v,l)=\frac{|v|}{n}\sum_{v\cdot i=l} b_i.
+\]
+Give $(v,l)$ weight $c_v/(n|v|)$ in a measure $\Lambda_n$, restricting to $|u|\le2$, which includes every occupied line. In particular
+\begin{equation}
+ \int X_b Y\dd\Lambda_n
+ =\frac1{n^2}\sum_i b_i\sum_v c_vY(v,v\cdot i).
+\end{equation}
+These are the weights of \reference, \S2.
+
+\topic{Angles, offsets and residues}
+With $w=v\bmod d$, the weights $c_v$ converge in angle and residue to $\dd\theta$ times the uniform measure on $\Sphere$. To see this, in a circular sector of radius $T$ and angle $\gamma$ the number of primitive vectors in a fixed primitive residue is
+\[
+ \frac{\gamma T^2}{2d^2}
+ \sum_{(j,d)=1}\frac{\mu_{\rm Mob}(j)}{j^2}+O_d(T\log(2T))
+ =\frac{\gamma T^2}{2\zeta(2)|\Sphere|}+O_d(T\log(2T)).
+\]
+Indeed use M\"obius inversion, since a common divisor $j$ must be coprime to $d$. Counting the corresponding translate of $jd\mathbb Z^2$ has error $O(1+T/(jd))$ by covering the boundary with mesh squares. The Euler product gives $|\Sphere|=d^2\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1-\ell^{-2})$. Partial summation proves the assertion, since $\zeta(2)=\pi^2/6$ and replacing the disk by the square changes the weighted sum by $O(1/\log n)$.
+
+For $z=l\bmod d$, the offset step for one residue is $d/(n|v|)$. Thus $\Lambda_n$ has bounded total mass and converges on continuous tests in $(\theta,u,w,z)$ to $\dd\theta\,\dd u$ times the uniform law of $(w,z)$ on the stated offset range. Fixed angular step functions may be included since their discontinuities have zero angular measure.
+
+\topic{Smooth reference arrays}
+For smooth compactly supported profiles $s_c$ in the open square, put $b_i=s_{i\bmod d}(x_i)$. Along the line the residue cycles through $w\cdot c=z$, once per $d$ sites, since the primitive tangent has order $d$ modulo $d$. Riemann sums on the separate progressions give
+\[
+ X_b(v,l)=R\left(d^{-1}\sum_{c:w\cdot c=z}s_c\right)(\theta_v,u)
+              + O_{s,d}(|v|/n).
+\]
+The weighted angular mean of the error is $O_{s,d}(1/\log n)$, uniformly in the offsets, since $\sum_v |v|^{-1}=O(n)$.
+
+\newpage
+\pagehead{3\quad Compactness with a mean square bound}
+For $\xi\in(\mathbb Q/\mathbb Z)^2$ let $d_\xi$ be its least positive denominator. Suppose $n^{-2}\sum_i|b_i|^2$ is bounded. Pass to a subsequence with weak limits
+\[
+ \widehat{b\psi}(\xi)=\frac1{n^2}\sum_i b_i\psi(x_i)\exp(2\pi\mathrm i\,i\cdot\xi)
+ \longrightarrow \int_D b_\xi(x)\psi(x)\dd x
+\]
+for every rational frequency and continuous test. By finite Parseval on residues modulo increasing factorials,
+$\sum_\xi\norm{b_\xi}_2^2\le\liminf n^{-2}\sum_i |b_i|^2$. Indeed at each fixed modulus, the average squared $L^2$ norm of the conditional profiles is bounded by this liminf, by weak lower semicontinuity applied to the separate residues.
+
+\rib{\textbf{Projection lemma.} Under these assumptions,
+\begin{equation}
+ \limsup_n\int |X_b|^2\dd\Lambda_n
+ \le\frac{\pi^2}6\sum_\xi\frac{1}{d_\xi}
+ \iint_{D^2}\frac{|b_\xi(x)b_\xi(y)|}{|x-y|}\dd x\dd y .
+\end{equation}
+In particular zero weak limits on every fixed residue give strong convergence of the line loads to zero.}
+
+\topic{Proof}
+The diagonal terms cost $O(1/\log n)$ by the mean square bound and $\sum_v |v|^{-1}=O(n)$. Two distinct sites determine exactly one primitive normal in our range. Their off-diagonal contribution, summed over ordered pairs, is
+\[
+ \frac{\pi^2}{6n^4\log n}
+ \sum_{i\ne j} b_i\overline{b_j}\frac{\gcd(i-j)}{|x_i-x_j|},
+\]
+where the gcd uses the absolute coordinates. Distances below $r$ cost $O(r)$ in absolute value for fixed $r$ as $n$ grows. Indeed for each shift $a$ we have $\sum_i|b_i b_{i+a}|=O(n^2)$ and, writing $a$ as a multiple of a primitive vector,
+\[
+ \sum_{0<|a|\le rn}\frac{\gcd(a)}{|a|}
+ \le rn\sum_{0<|v|\le rn}|v|^{-2}=O(rn\log n),
+\]
+with both signs in this last sum. Cut the singular kernel off continuously near zero, staying between zero and $1/|x-y|$ and keeping the latter for distances above $r$.
+
+Use $\gcd(i-j)=\sum_{l\mid(i-j)}\varphi(l)$ with $l$ dividing both coordinates. We may sum over $l\le n$ and include the diagonal, where the cutoff is zero. Approximate the cutoff kernel uniformly by finite sums of $\psi(x)\overline{\chi(y)}$. The error is bounded by a constant times the uniform error, since $n^{-4}\sum_{i\equiv j\bmod l}|b_i b_j|=O(1/l^2)$ for $l\le n$ by Cauchy on residue classes.
+
+\newpage
+\pagehead{4\quad Rational frequencies that cluster}
+After Fourier orthogonality, each separated term from page 4 gives
+\[
+ \frac{\pi^2}6\sum_{\xi} \omega_n(\xi)\widehat{b\psi}(\xi)
+                       \overline{\widehat{b\chi}(\xi)},\qquad
+ \omega_n(\xi)=\frac1{\log n}\sum_{\substack{l\le n\\ d_\xi\mid l}}\frac{\varphi(l)}{l^2}.
+\]
+For fixed $\xi$ we have $\limsup\omega_n(\xi)\le 1/d_\xi$. We need a uniform way to discard high denominators.
+
+\topic{A local weight estimate}
+On the ordinary half-open frequency squares of side $1/n$ in $[0,1)^2$, the largest total weight for $d_\xi>Q$ tends to zero as first $n\to\infty$ in limsup and then $Q\to\infty$. This is the compactness step of \reference, \S3. Here is a sequential proof.
+
+Take $Q=Q_n\to\infty$ along any subsequence and squares whose centers $\tau_n$ converge to $\tau\in[0,1]^2$. Each denominator $l\le n$ supplies at most one numerator $j$ in a square, at cost at most $1/(l\log n)$. If at least one coordinate of $\tau$ is irrational, fix $A$. Contributing denominators up to $c_A n$ differ by more than $A$ for $c_A$ small and all large $n$. Otherwise subtract the approximations to obtain a multiple $t\tau_n$, $1\le t\le A$, within $c_A$ of an integer vector. Choose $c_A$ below half the smallest such limiting distance in the maximum norm. The weight is at most $1/A+o(1)$ by harmonic summation. Larger denominators cost $o(1)$. Let $A$ increase.
+
+If $q\tau$ is integral, put $\gamma=\norm{\tau_n-\tau}_\infty$. For dyadic $D_0\le l<2D_0$ with $D_0<n/(8q)$, the vector $ql(\tau_n-\tau)$ is within $qD_0/n$ in the maximum norm of the nonzero integer vector $qj-ql\tau$, since $\tau$ itself is excluded for large $n$. A coordinate attaining $\gamma$ must therefore be close in absolute value to a positive integer. There are $O(qD_0\gamma)$ choices, with $O(1+D_0/(n\gamma))$ denominators per choice. If $\gamma=0$ there are none. Summing the weights gives $O(q\gamma+q/\log n)$, and the remaining large blocks cost $o_q(1)$.
+
+\topic{Complete the projection lemma}
+For the same mesh squares $B$, the fundamental theorem of calculus in both variables and Parseval give
+\[
+ \sum_B\sup_B|\widehat a|^2\ \ll\ n^{-2}\sum_i |a_i|^2 .
+\]
+On a rescaled unit square bound the squared supremum by the sum, up to a constant, of the squared $L^2$ norms of the function and its $x,y,xy$ derivatives. The scale factor $1/n$ per derivative cancels its Fourier cost. The local estimate and Cauchy now discard all high denominators. For the finitely many low ones pass to weak limits, recombine the separated terms and take absolute values. The uniform approximation error here is controlled by $\sum_\xi\norm{b_\xi}_2^2$. Let the errors and $r$ decrease to zero. This proves (3).
+
+\newpage
+\pagehead{5\quad The last small fraction of mass}
+Take a tail of the order of mass $\delta$ in the normalization of $M_n$, rounded up to whole positive sites. Denote the array of heights on the tail by $T$, zero elsewhere. The mass is $\delta+O(C/n)$ since $\max_i h_i\le Cn$. First fix $0<\delta<M$. We claim
+\begin{equation}
+ \lim_{\delta\downarrow0}\ \limsup_n\ \frac1\delta\int X_T^2\dd\Lambda_n=0 .
+\end{equation}
+This is the step that allows very large individual heights under the mean square bound.
+
+\topic{What the tail can occupy}
+Pass to a subsequence realizing the inner limsup, then take weak limits of the tail on all residues. Write $\beta$ for the limiting mean profile, of integral $\delta$, and $b_\xi$ for the tail frequencies of page 4. Put $L=\max_{c\in S}\rho_c\in L^2(D)$. On every modulus divisible by $d$ the conditional tail profiles are between zero and $L$ by (1) and positivity. Thus $0\le\beta\le L$. On increasing such moduli containing every fixed denominator, finite Fourier orthogonality gives, almost everywhere,
+\[
+ |b_\xi|\le\beta,\qquad
+ \sum_\xi |b_\xi|^2\le L\beta .
+\]
+Indeed the conditional tail profiles have mean $\beta$ and mean square at most $L\beta$.
+
+\topic{An elementary potential estimate}
+For $a\ge0$ put $I(a)=\iint a(x)a(y)/|x-y|\dd x\dd y$. The planar Hardy--Littlewood--Sobolev inequality gives $I(a)\ll\norm a_{4/3}^2$. For a short proof let $E_j=\{2^j\le a<2^{j+1}\}$ and $u_j=2^{4j/3}|E_j|$. For every $y$ the integral of $1/|x-y|$ over $E_i$ is $O(\sqrt{|E_i|})$, by splitting at radius $\sqrt{|E_i|}$. For $i\le j$ the piece on $E_i\times E_j$ is therefore $O(2^{(i-j)/3}u_i^{1/2}u_j)$. Sum the geometric series using $u_i\le\sum_k u_k$.
+
+\topic{Apply (3)}
+The finitely many frequencies of denominator at most $Q$ contribute $O_Q(\delta\norm\beta_2)$, since $\norm\beta_{4/3}^2\le\norm\beta_1\norm\beta_2$. We have $\norm\beta_2=o(1)$ uniformly. Indeed $\int\beta^2\le A\delta+\int_{\{L>A\}}L^2$ for any $A>0$. The remaining frequencies together contribute at most
+\[
+ O(1/Q)\,I(\sqrt{L\beta})\ \ll\ \norm L_2\,\delta/Q
+\]
+by pointwise Cauchy in the frequency sum and H\"older in space. Let $\delta$ decrease to zero for fixed $Q$, then let $Q$ increase. This proves (4).
+
+\newpage
+\pagehead{6\quad Recover the cubic inequality}
+Choose nonnegative smooth compactly supported approximations $\rho_c^{(k)}\to\rho_c$ in $L^2(D)$ inside the open square. Use a common subsequence with almost everywhere convergence. Let $s_i=\rho_{i\bmod d}^{(k(n))}(x_i)$ with $k(n)\to\infty$ sufficiently slowly.
+
+\topic{Which limits are required}
+Choose the diagonal sequence so the sampled mean squares stay bounded, and on every fixed residue the samples converge weakly to the corresponding limiting profiles (using common refinements with $d$). This is possible by Riemann sums for fixed $k$ and a countable dense set of continuous tests. Impose also the following two comparisons for each fixed positive integer $B$ and each nonnegative rational step function $z(\theta,w)$ with rational angular endpoints, including $0,\pi$ as possible endpoints.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item $\int\min(X_s,B)^3\dd\Lambda_n$ differs by $o(1)$ from the average of the continuous truncated cube integrals for the $k(n)$ profiles.
+\item Uniformly for all grid sites $i$, the sum $\sum_v c_v z(\theta_v,v\bmod d)X_s(v,v\cdot i)$ differs by $o(1)$ from
+\[
+ \avg_w\int_0^\pi z(\theta,w)R f^{(k(n))}_{w,w\cdot c}(\theta,e_\theta\cdot x_i)\dd\theta,
+ \qquad c=i\bmod d .
+\]
+\end{itemize}
+Both comparisons hold for fixed $k$ by page 3, uniformly in the second one by compactness of the smoothly parametrized family with pivot in $D$. Impose finitely many at each stage, with errors tending to zero. By (1) and (3) for $h-s$,
+\[
+ \epsilon_n=\norm{X_h-X_s}_{L^2(\Lambda_n)}\longrightarrow0 .
+\]
+
+\topic{Repeated sites}
+On each line expand $\min(X_h,B)^3$ as a cube of its nonnegative summands scaled down proportionally if necessary. Terms with three distinct sites, summed over the lines with weights $\Lambda_n$, contribute at most
+\[
+ \frac{\pi^2}{n\log n}\sum_i m_i R_i\le\pi^2(1+o(1))M_n .
+\]
+Indeed the full expansion counts each distinct collinear triple six times, with one last site. The other terms cost at most
+\[
+ 3B\int\sum_{i:v\cdot i=l}(|v|m_i)^2\dd\Lambda_n
+ =3B\sum_i m_i^2\sum_v c_v|v|/n=O_C(B/\log n).
+\]
+The truncated cube is Lipschitz on $[0,\infty)$ and the measures have bounded mass. Replace $X_h$ by $X_s$ and use the first comparison. Continuous line integrals converge in $L^2$ by Cauchy on chords of bounded length. Let $B\to\infty$ by monotone convergence to obtain $\avg_{w,z}\energy(f_{w,z})\le M$.
+
+\newpage
+\pagehead{7\quad Recover a point, without a limit clock}
+Take $\delta=\delta_n\downarrow0$ so slowly that (4) gives $\int X_T^2\dd\Lambda_n=o(\delta_n)$, while $1/n+\epsilon_n^2=o(\delta_n)$. Such a diagonal choice follows by fixing a sequence of successively smaller positive tail masses and imposing the three estimates for all sufficiently large $n$ at each stage. Put $A=h-T$.
+
+\topic{Select a pivot}
+Every positive site $i$ in the tail satisfies
+\[
+ \sum_v c_v X_A(v,v\cdot i)^2
+ \le\frac{\pi^2}{6\log n}\left(2R_i+\sum_j m_j^2\right)
+ \le\frac{\pi^2}{3}+o(1).
+\]
+In the expansion, distinct pairs in $A$ are earlier than $i$, and each single site in $A$ shares exactly one line with $i$. By (2) the unnormalized tail mean, with weights $T_i/n^2$, of
+\[
+ \sum_v c_v\bigl(X_T+|X_h-X_s|\bigr)(v,v\cdot i)
+\]
+is $\int X_T^2\dd\Lambda_n+\int X_T|X_h-X_s|\dd\Lambda_n=o(\delta_n)$ by Cauchy. Since the tail has mass at least $\delta_n$, choose a site $i_n$ where the displayed sum is $o(1)$. Pass to a subsequence with fixed class $c=i_n\bmod d$ and $x_{i_n}\to p\in D$.
+
+\topic{Use all angular tests at the same pivot}
+Test against any step function $z$ from page 7. At the chosen pivot we can replace $X_s$ by $X_A$ in the tested sum at cost $o(1)\norm z_\infty$. By Cauchy and angular equidistribution, the second comparison on page 7 gives
+\[
+ \limsup_n\avg_w\int_0^\pi z(\theta,w)R f^{(k(n))}_{w,w\cdot c}
+          (\theta,e_\theta\cdot x_{i_n})\dd\theta
+ \le\frac{\pi}{\sqrt3}\left(\avg_w\int_0^\pi z(\theta,w)^2\dd\theta\right)^{1/2}.
+\]
+For each $w$, polar coordinates write the tested integral as an area integral of the approximating density times $z$ at the normal to the line from the pivot, divided by distance to the pivot. The weight converges off finitely many rays through $p$ and the pivot itself. Fatou gives the same inequality with $f_{w,w\cdot c}$ and $p$. The constant test shows the limiting loads are integrable. Approximation by step functions, or $L^2$ duality and uniqueness on intervals, gives $\avg_w K(f_{w,w\cdot c},p)\le1$. Jensen gives $K(g_c,p)\le1$, proving the limit conclusion.
+
+\minor{The proof used (1) only for total heights. In particular every prefix and the tail used to select the pivot may be highly biased. The terminal class need not be representative of the other residues.}
+\newpage
+\pagehead{8\quad Consequences for individual moduli}
+\topic{Parity}
+For $d=2$ there are three primitive normal residues. Each divides the four classes into two pairs. The six functions $f_{w,z}$ therefore give all six unordered pair means. For a terminal class $c$ the three incident pairs have mean $g=g_c$. The others have mean $h=\sum_{r\ne c}\rho_r/3$. The bounds on page 2 imply
+\[
+ 0\le h\le2g,\quad g+h=2\bar\rho,\quad
+ \energy(g)+\energy(h)\le2M,\quad K(g,p)\le1 .
+\]
+The certificate in \href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/parity.pdf}{\emph{A mass bound for four parity classes}} thus gives $M\le\parityA<1.84$. This is a bound on the full mass with only the two coordinate caps on $\bar\rho$.
+
+\topic{An elementary bound for any fixed modulus}
+Let $\kappa_d=\prod_{\ell\mid d,\ \ell\ {\rm prime}}\ell/(\ell+1)$, with empty product one. Then for each $c$,
+\[
+ g_c\ge\kappa_d\bar\rho,\qquad
+ M\le \min\!\left(2,\frac{\boundA}{\kappa_d}\right).
+\]
+To prove the pointwise comparison, fix a residue $r$ and put $q=d/\gcd(d,c_1-r_1,c_2-r_2)$. Under reduction modulo $q$, uniform primitive normal residues modulo $d$ become uniform primitive normal residues modulo $q$, by prime powers and the Chinese remainder theorem. The condition $w\cdot(c-r)=0\bmod d$ says that the reduced normal is orthogonal modulo $q$ to the primitive vector $(c-r)/(d/q)$. An invertible change of basis sends this vector to $(1,0)$ by B\'ezout. Exactly $\varphi(q)$ primitive normals are orthogonal. For $q=1$ the probability is one. Thus
+\[
+ \PP_w\{w\cdot c=w\cdot r\bmod d\}=\frac{\varphi(q)}{|\Omega_q|}
+ =\frac{\kappa_q}{q}\ge\frac{\kappa_d}{d}.
+\]
+Multiply by $\rho_r/d$ and sum to obtain the comparison.
+
+Convexity gives $\energy(\bar\rho)\le M$. Hence $f=\kappa_d\bar\rho$ has coordinate marginals at most two, $\energy(f)\le\kappa_d M$ and $K(f,p)\le1$ at the terminal point. Apply \basic\ to this density to get the asserted bound. The other bound $M\le2$ follows just by integrating a coordinate marginal.
+
+\minor{For instance, for a power of a prime $\ell\ge89$ the bound is at most $\boundA(1+1/89)<1.8$. A modulus with several small prime factors can make this estimate trivial. The comparison using $\kappa_d$ alone can be weaker than a bound using only cubic energy.}
+
+\newpage
+\pagehead{A\quad How spread out can the weights be?}
+This appendix drops both the mean square condition and the residue hypothesis. It uses only the global triple budget. Its bounds concern the distribution of the weights in a putative construction.
+
+\topic{An estimate at every logarithmic scale}
+Use the grid notation of page 1. Assume the row and column caps, $M_n\to M>0$ and
+\[
+ \sum_i m_i R_i\le (M_n+o(1)) n\log n .
+\]
+The last condition is independent of the order, since each triple contributes once. For a fixed $0<s\le1$ weight a positive site according to how small its mass is. Put
+\[
+ r_i(s)=\min\left(1,\max\left(0,\frac{\log(1/m_i)}{s\log n}\right)\right),\qquad
+ u_s=\limsup_n\frac1n\sum_{i:m_i>0}m_i r_i(s).
+\]
+Thus $r_i(s)=1$ for every $m_i\le n^{-s}$ of positive mass. A site of fixed positive mass has $r_i(s)\to0$.
+\rib{\textbf{Proposition.} For each such $s$,
+\[
+ 2s\left[\frac{29}{16}u_s-\frac{6151}{5120}\,
+           \frac23\big(1-(1-u_s/2)^3\big)\right]^3
+ \le\pi^2 M\,(1.4021)^2 .
+\]}
+\topic{Two consequences at limiting mass two}
+When $M=2$, taking $s=9/10$ gives $u_s<1.978$. Consequently
+\[
+ \liminf_n\ \frac1n\sum_{i:m_i>n^{-9/10}}m_i>0.022 .
+\]
+Let $H_n$ be Shannon entropy using natural logarithms for the distribution $m_i/(nM_n)$. For $s=1$ we get $u_1<1.925$, hence
+\[
+ \limsup_n H_n/\log n=1+u_1/M<1.9625 .
+\]
+Indeed $H_n=\log(nM_n)+(nM_n)^{-1}\sum m_i\log(1/m_i)$. Clipping at the upper endpoint in $r_i(1)$ costs $O(1)$ in entropy, since $x\log(1/x)\le1/e$ with $x=nm_i$. Clipping at zero costs $O(1)$ by $m_i\le2+o(1)$.
+
+\minor{A genuine set of $2n$ legal sites with unit weights would have entropy $\log(2n)$. These obstructions leave such sets entirely possible.}
+
+\newpage
+\pagehead{B\quad Discard a site only on long steps}
+Use the line measure $\Lambda_n$ of page 3 with the same normalization $c_v$, restricting to $|v|\le n^s$. Denote this restriction by $\Lambda_n^s$. Its limit on angle and offset is $s\,\dd\theta\,\dd u$ by the same sector calculation. On each line keep only the sites satisfying $|v|m_i\le1/\log n$. Let
+\[
+ X(v,l)=\sum_{\substack{v\cdot i=l\\ |v|m_i\le1/\log n}}|v|m_i .
+\]
+The distinct-site terms in $\int X^3\dd\Lambda_n^s$ cost at most $\pi^2(M_n+o(1))$ by the count on page 7. The remaining terms on a line are bounded by $3 X^2/\log n$, since every retained summand is at most $1/\log n$. H\"older and bounded total line measure give, for $J_n=\int X^3\dd\Lambda_n^s$,
+\[
+ J_n\le \pi^2(M_n+o(1))+O(J_n^{2/3}/\log n).
+\]
+This first bounds $J_n$ uniformly and then gives $\limsup J_n\le\pi^2M$.
+
+\topic{The linear statistic of the retained sites}
+For a bounded continuous line test $Y(\theta,u)$ the sum against $X$ satisfies
+\begin{align*}
+ \int Y X\dd\Lambda_n^s
+ &=\frac1n\sum_i m_i\!
+    \sum_{|v|\le\min(n^s,1/(m_i\log n))}
+       c_vY(\theta_v,e_{\theta_v}\cdot x_i)\\
+ &=\frac{s}{n}\sum_i m_i r_i(s)
+       \int_0^\pi Y(\theta,e_\theta\cdot x_i)\dd\theta+o(1).
+\end{align*}
+All sums here omit zero masses. For every angular interval the primitive sector sum up to radius $T$ is the interval length times $\log(\max(1,T))/\log n$ plus $O(1/\log n)$, uniformly in $T\le n$. The extra $\log n$ in the cutoff changes the logarithmic fraction by at most $\log\log n/\log n$. Approximate uniformly by angular steps, using continuity with the pivot in a compact set. This also works with finitely many fixed angular breaks, taking the test continuous on each closed piece with one-sided endpoint conventions.
+
+\topic{An inequality for projections}
+Take a subsequence attaining $u_s$ and a further weak limit $\mu$ of $n^{-1}\sum_i m_i r_i(s)\delta_{x_i}$. Its mass is $u_s$ and its two marginals retain the density caps. The two results above and H\"older imply, for nonnegative $Y$ as above,
+\[
+ s\left[\int_D\int_0^\pi Y(\theta,e_\theta\cdot p)\dd\theta\dd\mu(p)\right]^3
+ \le\pi^2 M\left[\int_0^\pi\int_{-2}^2 Y^{3/2}\dd u\dd\theta\right]^2 .
+\]
+
+\newpage
+\pagehead{C\quad An eight-band test}
+Use the projection charts $L^\pm_a$ on page 2 of \basic, and $d_a=\sqrt{(1-a)^2+a^2}$. For $z=2L_a^\pm(p)-1$, take $Y=d_a^2 W(a,z)$ on the corresponding line, zero outside $|z|\le1$, where
+\[
+ W(a,z)=\tfrac1{10}\big(A_j-B_j z^2\big)_+,\qquad
+ j=\min(7,\lfloor16\min(a,1-a)\rfloor).
+\]
+\begin{center}
+\begin{tabular*}{.82\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+$j$ &0&1&2&3&4&5&6&7\\
+\midrule
+$A_j$ &11&13&16&18&20&21&23&23\\
+$B_j$ &2&10&15&19&24&28&31&33\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Use continuous extensions in offset over strips of width $\epsilon$ beyond the endpoints, then let $\epsilon\downarrow0$. The pivot test sees only $|z|\le1$. The angle differential is $\dd a/d_a^2$ and the offset differential is $\dd z/(2d_a)$. Thus $\int Y^{3/2}=2G$ in the limit, where
+\[
+ G=\frac18\sum_{j=0}^7\int_0^1\left(\frac{(A_j-B_j z^2)_+}{10}\right)^{3/2}\dd z<1.4021 .
+\]
+For the linear term drop the positive part for a lower bound. The two signs cancel the mixed term and the bands are symmetric under $a\mapsto1-a$. Writing $p=(x,y)$, we obtain
+\[
+ \int_0^\pi Y(\theta,e_\theta\cdot p)\dd\theta
+ \ \ge\ 2A-B\big((2x-1)^2+(2y-1)^2\big),
+\]
+where $A=\int_0^1 A_j/10\dd a=29/16$ and $B=\int_0^1(B_j/10)(a^2+(1-a)^2)\dd a=6151/5120$. A marginal with density at most two and mass $u$ has centered second moment in the doubled coordinate at most $S(u)=2(1-(1-u/2)^3)/3$, by filling the outer intervals first. The integral against $\mu$ is therefore at least $2(Au_s-BS(u_s))$. Substitution proves the proposition. The bracket is increasing on $[0,2]$ since $A>B$.
+
+\topic{Arithmetic and scope}
+Run \texttt{python3 -I -S scales.py}. For $G$ the checker uses 4096 left rectangles on $[0,1]$ for each decreasing integrand, rounding square roots up. If $H_n/\log n\to2$, then $u_1=M$ and the same test gives $M<1.9$. Indeed $(Au-BS(u))/u$ is positive and increasing on $(0,2]$. The checker verifies all three thresholds with $\pi<355/113$.
+
+\minor{The projection method and logarithmic line sums build on \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/interval.md}{Alswek123's global relaxation}, which reports the much sharper mass ceiling $1.86671$ for $m_i=O(1/n)$. The step-dependent truncation here permits arbitrary individual weights and gives a constraint at each scale.}
+
+\end{document}

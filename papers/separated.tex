@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{Four classes can have disjoint supports}
+\newcommand{\heading}{CAUSAL ORDERINGS \enspace/\enspace SEPARATING THE CLASSES}
+\input{style.tex}
+\usepackage{graphicx}
+\newcommand{\fr}{\operatorname{frac}}
+\newcommand{\sppt}{\operatorname{supp}}
+\newcommand{\three}{\href{https://github.com/pkim02/no-three-in-line-orderings/blob/main/papers/three-strips.pdf}{\emph{Four classes, no common terminal bound}}}
+\begin{document}
+\headline{Four classes can have disjoint supports}
+\minor{An addendum to \three\ and the second question of \rs{141}{rStation paper 141, \S5}}
+Can different classes evade the proposed common-point test even when no two of them occupy the same site? Yes. Give each class its own thin rings. A straight line cuts through these rings in just the proportions we need, up to a small error. Even a line nearly tangent to a ring obeys the same estimate.
+
+\rib{\textbf{Result.} The three-strip counterexample can be made with four smooth nonnegative densities having pairwise disjoint compact supports in the open square. The same clock $T=x+10^{-6}y^2$ works. The causal costs on active classes stay below $0.9997$, the full class average exceeds $1.0004$ everywhere on the closed square, and all primitive pair loads stay strictly below two.}
+
+\topic{Assign one part of each period to each class}
+Use the profiles $\rho_i$ on page 1 of the companion note. For $i=0,1,2,3$ put
+\[
+ I_i=[i/4,i/4+1/5],\quad b_i(u)=5\mathbf1_{\{\fr(u)\in I_i\}},
+ \qquad \widetilde\rho_i(p)=\rho_i(p)b_i(N|p|^2),\quad N=10^{16}.
+\]
+Here $\fr$ is fractional part, $|p|^2=x^2+y^2$, and adjacent windows have gaps of length $1/20$ on the circle. Their preimages in the square are pairwise disjoint compact sets. They contain the four supports.
+
+\includegraphics[width=\linewidth]{bands.pdf}
+
+\topic{An estimate on every segment}
+For any line segment $J$ in the plane with Euclidean length measure $\dd s$,
+\begin{equation}
+ \left|\int_J (b_i(N|p|^2)-1)\dd s\right|\le 9/\sqrt N .
+\end{equation}
+Measure signed distance along the line from its closest point to the origin. After rescaling by $\sqrt N$, the phase is $t^2+\beta$. The portion with $|t|\le1$ costs at most $8$, since $|b_i-1|\le4$. On each remaining side substitute $u=t^2$. The periodic function $b_i(u+\beta)-1$ integrates to zero on a period and to at most one in absolute value on any interval. Integration by parts against the decreasing weight $1/(2\sqrt u)$ therefore costs at most $1/2$ on each side. Restoring the length scale proves (1).
+
+\newpage
+\pagehead{1\quad Keeping all the strict inequalities}
+Write $R_p f(\theta)$ for the Euclidean line load and
+\[
+ K[f](p)=\frac{3}{\pi^2}\int_0^\pi (R_p f(\theta))^2\dd\theta .
+\]
+For class $i$ take the average over the other three classes $j$ of the costs for $f_{ij}=(\rho_i+\rho_j)/2$. The full average gives each of the four classes equal weight. A causal cost restricts both profiles to earlier sites before integration. A full cost uses the whole line.
+
+\topic{All directions, including the exceptional slopes}
+A straight line in the square has at most three strip pieces. On each the two densities are constant. Intersecting with $T<T(p)$ leaves an interval or the empty set, since the restriction of $T$ to a line is convex. The same argument applies to a vertical line lying on a strip boundary, using the boundary value in the table. For both the full and the earlier pair load, (1) gives the uniform change bound
+\[
+ \delta\ \le\ 3\max_{i\ne j}\Vert f_{ij}\Vert_\infty\,9/\sqrt N
+ \ <\ 54\cdot10^{-8}.
+\]
+The primitive parameter divides a Euclidean load by the norm of a nonzero integer vector. Every primitive pair load is therefore at most $1.999+\delta<2$.
+
+Each original Euclidean pair load is at most $2\sqrt2$, so both old and new loads are below three. The change in any kernel is bounded by $18\delta/\pi<4\cdot10^{-6}$. New active points were active in the original example. The companion proof gives original active costs below $0.99958$ and original full average above $1.00052$. In particular both claims on page 1 hold for the separated example.
+
+\topic{Smoothing without losing the counterexample}
+Choose smooth nonnegative minorants $\sigma_i\le\widetilde\rho_i$ supported compactly inside the open strips, open rings and open square, with $\|\sigma_i-\widetilde\rho_i\|_1<10^{-16}$. Such minorants exist by taking smooth cutoffs on compact subsets of the finitely many open pieces. Their omitted boundaries have zero area. The supports remain disjoint. The causal costs and primitive loads can only decrease.
+
+For a pair let $F=(\widetilde\rho_i+\widetilde\rho_j)/2$, $G=(\sigma_i+\sigma_j)/2$. Since at most one class is present, $0\le G\le F<10$, and $\|F-G\|_1<10^{-16}$. Polar coordinates about any $p$ and a split at $r=10^{-8}$ give
+\[
+ 0\le K[F](p)-K[G](p)
+ \le\frac{18}{\pi^2}\int_{\sq}\frac{F(u)-G(u)}{|p-u|}\dd u
+ \le\frac{18}{\pi^2}\left(20\pi r+\frac{10^{-16}}r\right)<2\cdot10^{-6}.
+\]
+Thus the full average is still greater than $1.0004$ everywhere. Run \texttt{python3 -I -S stripes.py} to check the rational margins for both versions.
+
+\newpage
+\pagehead{2\quad A general consequence for orderings}
+The ring argument also lets us replace separate orderings by a shared one. Here the order may change. No common upper bound on the heights or on the degree of the clock polynomial is imposed across examples.
+
+\topic{Precise formulation}
+Let $D=\sq$. Class $i$ has a nonnegative integrable density $\rho_i$ on $D$ and a measurable clock $T_i$ whose distribution under $\rho_i\,\dd p$ is atomless. Require each of the six pair means to obey the primitive line caps at most two. For $\rho_i\,\dd p$-almost every site of class $i$, impose
+\[
+ \frac13\sum_{j\ne i}K\!\left[
+ \tfrac12\left(\rho_i\mathbf1_{\{T_i<T_i(p)\}}
+              +\rho_j\mathbf1_{\{T_j<T_i(p)\}}\right)\right](p)\le1.
+\]
+The primitive constraints are on full line loads. The argument works for any fixed collection of primitive directions, including all of them.
+
+\rib{\textbf{Approximation theorem.} For every $\epsilon>0$ there is another such example, with each class mass within $\epsilon$ of its old mass, having smooth densities on disjoint compact subsets of the open square and one clock $T(p)=P(|p|^2)$ for a nonconstant real polynomial $P$. All the inequalities hold strictly. In particular the supremum of the mean mass is the same under both sets of requirements.}
+
+The polynomial need not be monotone. The conclusion gives no bound on its degree. Approximation here concerns the four masses and feasibility. There is no assertion of convergence of the clocks.
+
+\topic{Uniform continuity of costs}
+For functions $0\le F,G\le B$ supported in a fixed bounded region, their line loads have a common bound. As on page 2, for each $r>0$,
+\[
+ \sup_p |K[F](p)-K[G](p)|
+ \le C_B\left(2\pi B r+\|F-G\|_1/r\right),
+\]
+where the constant also depends on the containing region. This tends to zero as the $L^1$ distance tends to zero by a choice of $r$. Applying the same estimate to small translates proves continuity of $K[F]$ in $p$.
+
+\topic{Reserve room for approximation}
+Scale all densities down by the same factor close to one. Then truncate at a sufficiently large common height and remove a thin boundary collar. By integrability the losses in mass can be arbitrarily small. Nonnegativity preserves a uniform strict margin for both tests on the remaining active sites. Atomless clock distributions remain atomless. Denote the remaining profiles by $f_i$ and their common height bound by $B$.
+
+\newpage
+\pagehead{3\quad Put the time layers on rings}
+Partition the real time axis into finitely many ordered intervals $J_k$ of small mass for the sum of the four clock distributions. This is possible by atomlessness. Put $f_{ik}=f_i\mathbf1_{\{T_i\in J_k\}}$ and $F_i^k=\sum_{l\le k}f_{il}$.
+
+\topic{Charge the entire current layer}
+At an active point of class $i$ in layer $k$, replace the earlier profile of each class $j$ by $F_j^k$. The $L^1$ increase is at most the total mass of the layer. By page 3 the increase of every cost is uniformly small. Choose the layers fine enough to retain a strict margin. The resulting cost for $i,k$ is continuous in the site, since its input fields are now fixed. Its bound therefore holds on the entire closed support of $f_{ik}\,\dd p$, and a slightly weaker strict bound holds in a neighborhood of that support.
+
+\topic{Smooth all layers together}
+Convolve all $f_{ik}$ with the same nonnegative smooth approximate identity of sufficiently small compact support. The new functions $w_{ik}$ stay in their respective neighborhoods and away from the square boundary. Each class prefix converges in $L^1$ with the same height bound. There are finitely many prefixes, so all the costs charged through the current layer keep strict slack. Convolution averages translates of each full line load and thus preserves the primitive caps with their uniform margin, even if initially imposed only at almost every offset.
+
+\topic{Separate the layers and the classes}
+For each $(i,k)$ choose a smooth, nonnegative, one-periodic bump $b_{ik}$ of mean one, supported modulo one in its own closed subinterval of $(0,1)$. Choose these intervals pairwise disjoint. Replace $w_{ik}$ by
+\[
+ \sigma_{ik}(p)=w_{ik}(p)b_{ik}(N|p|^2).
+\]
+The proof of (1) gives a bound $O_b(N^{-1/2})$ for every segment with each new bump. Weighting by $w_{ik}$ preserves uniform convergence by integration by parts along the segment, since $w_{ik}$ has bounded value and bounded first derivatives on the square. Thus all prefix line loads converge uniformly, as do their squared angular costs. This also preserves all primitive caps for large $N$. Integration along parallel lines gives convergence of the class masses.
+
+\topic{Use one polynomial for time}
+On the disjoint compact sets of squared radii assigned to $(i,k)$ set the desired value to $k$. Extend continuously to $[0,2]$ by interpolation and approximate within $1/4$ by a nonconstant polynomial. It orders the layers correctly, so the through-layer bound suffices. Along every nontrivial line the clock is a nonconstant polynomial. It has no level sets of positive length. The summed densities $\sum_k\sigma_{ik}$ have all the required properties.
+
+\minor{Related idea. The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/periodic.md}{single-residue reduction of Alswek123, \S6} uses thin stripes for time layers. Here variation in squared radius controls even the lines parallel to a fixed stripe direction.}
+\end{document}

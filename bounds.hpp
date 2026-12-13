@@ -19,7 +19,7 @@ using z64=std::int64_t;
 using z128=__int128_t;
 constexpr int unit=1000000;
 constexpr int pi_a=355,pi_b=113;
-constexpr int target=1800000;
+constexpr int target=1780000;
 static void require(bool v,const char *msg) {
     if(!v) throw std::runtime_error(msg);
 }
@@ -93,6 +93,7 @@ struct Dual {
             int n=i<2?N:2*N;
             for(int j=0;j<=n;++j) {
                 int a=read(in,0,2*unit);
+                require(i<2||a==0,"unexpected diagonal multiplier");
                 c+=(j==0||j==n?1:2)*a;
                 caps[i].push_back(a);
             }
@@ -117,7 +118,7 @@ struct Dual {
             }
         }
         z64 area=up(total,z64(B)*K*2*refinements*64*factor);
-        energy=penalty(z128(9)*pi_a*pi_a*area*area,5*pi_b*pi_b,true);
+        energy=penalty(z128(89)*pi_a*pi_a*area*area,50*pi_b*pi_b,true);
         build();
     }
     int axis(int i,int t) const {
